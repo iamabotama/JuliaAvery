@@ -16,7 +16,8 @@ assets/fonts/            self-hosted fonts: Inter (body), Cinzel (Roman-capital 
 assets/img/              WebP stills, YouTube thumbnails, splatter texture, social image
 lab/                     FX Lab tuning page (noindex, not linked from the live nav)
 tools/process-images.py  converts source stills to web WebP sizes
-.github/workflows/deploy.yml  GitHub Pages deploy on push to main
+.github/workflows/deploy.yml  builds and pushes the site to iamabotama/JuliaAvery.com on push to main
+docs/DEPLOY.md           how deploys work and the one-time setup
 CNAME                    juliaavery.com
 ```
 
@@ -73,12 +74,11 @@ Fonts are three self-hosted variable files (SIL Open Font License): Inter for bo
 8. **Email reveal.** The email is stored base64-encoded, never in plain text, and shown after a "Reveal email" click. Add a Cloudflare Turnstile site key in `site.turnstile_site_key` to turn on the CAPTCHA check (free at dash.cloudflare.com → Turnstile). Without a key the button just reveals after a short pause.
 9. **Lab.** `/lab/` is shipped but `noindex` and robots-disallowed. Delete the folder before launch if you don't want it public.
 
-## Deploying to GitHub Pages (one-time)
+## Deploying
 
-1. Push this folder's contents to the repository's `main` branch.
-2. Repo → **Settings → Pages → Source: "GitHub Actions"**.
-3. Push. The Action validates `data/site.json` and publishes.
-4. **Custom domain:** the `CNAME` file sets `juliaavery.com`. At IONOS, add the DNS records GitHub shows for the domain (four A records for the apex, CNAME for `www`), then enable HTTPS in Pages once the check passes.
+This repo is the source. Every push to `main` runs `.github/workflows/deploy.yml`, which validates `data/site.json`, copies the site (everything except `.github/`, `docs/`, `tools/` and this README) into `iamabotama/JuliaAvery.com`, and GitHub Pages serves that repo at https://juliaavery.com. Don't edit `JuliaAvery.com` by hand; each deploy replaces it.
+
+One-time setup (token secret, Pages settings, IONOS DNS) is in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## Performance and accessibility
 

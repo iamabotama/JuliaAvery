@@ -1,0 +1,101 @@
+name: Build and deploy to JuliaAvery.com
+
+# Runs on every push to main in this (code) repo, or by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+env:
+  SITE_REPO: iamabotama/JuliaAvery.com   # repo GitHub Pages serves from
+  SITE_BRANCH: main                      # branch Pages publishes
+  SITE_DOMAIN: juliaavery.com            # written to CNAME so the custom domain sticks
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Validate content file
+        if: hashFiles('data/site.json') != ''
+        run: python3 -m json.tool data/site.json > /dev/null
+
+      - name: Detect project type
+        id: detect
+        run: |
+          if [ -f package.json ]; then
+            echo "node=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "node=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Node
+        if: steps.detect.outputs.node == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: ${{ hashFiles('package-lock.json') != '' && 'npm' || '' }}
+
+      - name: Install and build
+        if: steps.detect.outputs.node == 'true'
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm run build
+
+      - name: Collect built site
+        run: |
+          mkdir -p _site
+          if [ "${{ steps.detect.outputs.node }}" = "true" ]; then
+            for d in dist build out public; do
+              if [ -f "$d/index.html" ]; then OUT="$d"; break; fi
+            done
+            if [ -z "$OUT" ]; then
+              echo "::error::Build finished but no dist/, build/, out/ or public/ folder with index.html was found."
+              exit 1
+            fi
+            cp -a "$OUT"/. _site/
+          else
+            # Plain static site: publish the repo as-is, minus repo plumbing
+            # and build-only helpers (tools/ holds the image script and a source font).
+            for f in * .[!.]*; do
+              case "$f" in
+                .git|.github|_site|docs|tools|.gitignore|README*|'.[!.]*'|'*') ;;
+                *) cp -a "$f" _site/ ;;
+              esac
+            done
+          fi
+          [ -f _site/CNAME ] || echo "$SITE_DOMAIN" > _site/CNAME
+          # README for the site repo (records DNS settings etc.); never part of the build.
+          cp docs/site-repo-README.md _site/README.md 2>/dev/null || true
+          touch _site/.nojekyll
+          echo "Publishing:"; ls -la _site
+
+      - name: Push to site repo
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$DEPLOY_TOKEN" ]; then
+            echo "::error::DEPLOY_TOKEN secret is missing. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          git clone "https://x-access-token:${DEPLOY_TOKEN}@github.com/${SITE_REPO}.git" deploy
+          cd deploy
+          git checkout -B "$SITE_BRANCH"
+          # Replace everything in the site repo with the fresh build.
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          cp -a ../_site/. .
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to deploy."
+            exit 0
+          fi
+          git commit -m "Deploy ${GITHUB_SHA::7} from ${GITHUB_REPOSITORY}"
+          git push origin "$SITE_BRANCH"
