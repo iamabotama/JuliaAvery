@@ -12,7 +12,7 @@ assets/css/site.css      styles. Design tokens (colors, type, spacing) are at th
 assets/js/config.js      film-effect settings per section
 assets/js/site.js        rendering + interactions
 assets/js/film-fx.js     the film-effect library (Claude's package, used as provided)
-assets/fonts/            self-hosted Inter variable font
+assets/fonts/            self-hosted fonts: Inter (body), Cinzel (Roman-capital headlines), Bodoni Moda (labels)
 assets/img/              WebP stills, YouTube thumbnails, splatter texture, social image
 lab/                     FX Lab tuning page (noindex, not linked from the live nav)
 tools/process-images.py  converts source stills to web WebP sizes
@@ -53,6 +53,8 @@ The effects start a moment after the page loads (on first scroll/interaction, or
 ## Restyling
 
 Colors, type sizes, spacing, radius and easing are CSS variables in `:root` at the top of `assets/css/site.css`. Change those to shift the whole look; component rules below them follow the tokens.
+
+Fonts are three self-hosted variable files (SIL Open Font License): Inter for body text, **Cinzel** for the Roman-inscription capitals used for headlines, film titles and the name, and **Bodoni Moda** for widely spaced labels (eyebrows, nav, buttons). Swap `--font-display` / `--font-label` in `:root` to change the headline or label face; `--display-weight` and `--display-track` tune how heavy and how spaced the capitals are.
 
 ## Placeholders to replace before launch
 
