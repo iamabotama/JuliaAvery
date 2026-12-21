@@ -491,12 +491,6 @@
     }, 2200), { once: true });
   }
 
-  // Phones: the hero's three film strips sit closer to the headline, so lighten them (per film-fx integration notes).
-  // Runs before film-fx.js (deferred, after this file) initialises the section.
-  if (matchMedia('(max-width: 720px)').matches) {
-    const heroEl = document.getElementById('home');
-    if (heroEl) heroEl.setAttribute('data-fx-filmstrip-opacity', '0.5');
-  }
   function hostFor(key) { return document.querySelector(`[data-fx-section="${key}"]`) || document.getElementById(key); }
   // film-fx.js is loaded with a deferred script tag (see index.html) and starts effects on its own.
   // Effects for sections added here are started once the content is in place; init() is safe to repeat.

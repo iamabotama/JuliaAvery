@@ -14,7 +14,7 @@
  * fog: layers, direction, pxPerSec, size
  */
 window.SITE_FX = {
-  // hero: filmstrip + dust are set as attributes on <section id="home"> (spec values); tune in /lab/ if needed.
+  // hero: dust only, set as attributes on <section id="home">. The film strip lives in About (single strip).
   about: {
     filmstrip: { intensity: 0.65, brightness: 0.85, opacity: 0.62, speed: 1, rows: 1, angle: -6, size: 0.34, pxPerSec: 70, parallax: 0.4 },
     dust: { intensity: 0.25, brightness: 0.45, opacity: 0.7, speed: 1 }
