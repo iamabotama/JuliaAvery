@@ -4,7 +4,7 @@
   const KEY = 'ja-fx-saved';
   const iframe = document.getElementById('site');
   const $ = (s) => document.querySelector(s);
-  const LABELS = { hero: 'Hero (dust)', about: 'About (filmstrip + dust)', films: 'Films (dust)', writing: 'Writing (flicker)', contact: 'Contact (blank leader)' };
+  const LABELS = { hero: 'Hero (film strip + dust)', about: 'About (filmstrip + dust)', films: 'Films (dust)', writing: 'Writing (flicker)', contact: 'Contact (blank leader)' };
   const COMMON = [['intensity', 0, 1, .01], ['brightness', 0, 1, .01], ['opacity', 0, 1, .01], ['speed', 0, 3, .05]];
   const EXTRA = {
     flicker: [['strobe', 0, 1, .01]],

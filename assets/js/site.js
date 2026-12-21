@@ -20,7 +20,7 @@
     for (const k of kids) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k));
     return n;
   }
-  const img2x = new Set(['bw01', 'bw02', 'bw03', 'bw04', 'bw06', 'bw07', 'bw08', 'bw09', 'bw10', 'bw11', 'bw12']);
+  const img2x = new Set(['p01', 'bw01', 'bw02', 'bw03', 'bw04', 'bw06', 'bw07', 'bw08', 'bw09', 'bw10', 'bw11', 'bw12']);
   function stillUrl(id, w = 640) { return `assets/img/stills/${id}-${w}.webp`; }
   function stillSrcset(id) { return img2x.has(id) ? `${stillUrl(id, 640)} 640w, ${stillUrl(id, 1280)} 1280w` : `${stillUrl(id, 640)} 640w`; }
   function stillImg(id, alt, cls, loading = 'lazy') {
@@ -174,11 +174,23 @@
   function renderHero() {
     const h = D.hero, t = $('#heroTitle');
     const w = h.title_word, bi = h.title_blue_index;
+    const di = h.title_drip_index;
+    const seg = (text, start) => {
+      if (bi >= start && bi < start + text.length) {
+        const k = bi - start;
+        return [text.slice(0, k), el('span', { class: 'blue', text: text[k] }), text.slice(k + 1)];
+      }
+      return [text];
+    };
     t.textContent = '';
     t.append(document.createTextNode(h.title_before));
-    t.append(el('span', {}, w.slice(0, bi), el('span', { class: 'blue', text: w[bi] }), w.slice(bi + 1)));
-    const dot = el('span', { class: 'drip-host' }, h.title_after, el('span', { class: 'drip', 'aria-hidden': 'true' }));
-    t.append(dot);
+    if (di != null && di >= 0 && di < w.length) {
+      t.append(el('span', {}, ...seg(w.slice(0, di), 0), el('span', { class: 'drip-host' }, w[di], el('span', { class: 'drip', 'aria-hidden': 'true' })), ...seg(w.slice(di + 1), di + 1)));
+      t.append(document.createTextNode(h.title_after));
+    } else {
+      t.append(el('span', {}, ...seg(w, 0)));
+      t.append(el('span', { class: 'drip-host' }, h.title_after, el('span', { class: 'drip', 'aria-hidden': 'true' })));
+    }
     const p = $('.hero-ctas .btn'); p.textContent = h.primary_cta.label; p.href = h.primary_cta.href;
     const s = $('.hero-ctas .link-red'); s.textContent = h.secondary_cta.label; s.href = h.secondary_cta.href;
   }
@@ -467,22 +479,30 @@
     }
     return cfg;
   }
-  function hostFor(key) { return document.querySelector(`[data-fx-section="${key}"]`) || document.getElementById(key); }
-  let fxLoaded = false, fxWanted = false;
-  function loadFx() {
-    if (fxLoaded) return; fxLoaded = true;
-    const s = document.createElement('script');
-    s.src = 'assets/js/film-fx.js';
-    s.onload = () => { window.FilmFX && window.FilmFX.init(document); liftWritingFx(); };
-    document.head.append(s);
+  // film-fx.js (deferred, after this file) starts effects at DOMContentLoaded. Hold the data-film-fx attributes
+  // back until the page has loaded, then let the library start them, so the canvas animation doesn't compete
+  // with the first paint. Set START_FX_AFTER_LOAD = false to let the effects start immediately instead.
+  const START_FX_AFTER_LOAD = true, heldFx = [];
+  if (START_FX_AFTER_LOAD) {
+    document.querySelectorAll('[data-film-fx]').forEach(el => { heldFx.push([el, el.getAttribute('data-film-fx')]); el.removeAttribute('data-film-fx'); });
+    addEventListener('load', () => setTimeout(() => {
+      heldFx.forEach(([el, v]) => el.setAttribute('data-film-fx', v));
+      if (window.FilmFX) window.FilmFX.init(document);
+    }, 2200), { once: true });
   }
-  function liftWritingFx() { const wf = hostFor('writing'); if (wf) wf.style.zIndex = 3; }
-  function scheduleFx() {
-    fxWanted = true;
-    // Start ambient effects after load and the first sign of life, or after 4s idle.
-    const start = () => { if (fxWanted) { fxWanted = false; removeEventListener('pointerdown', start); removeEventListener('keydown', start); removeEventListener('wheel', start); removeEventListener('touchstart', start); removeEventListener('scroll', start); loadFx(); } };
-    ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, start, { passive: true, once: true }));
-    setTimeout(start, 4000);
+
+  // Phones: the hero's three film strips sit closer to the headline, so lighten them (per film-fx integration notes).
+  // Runs before film-fx.js (deferred, after this file) initialises the section.
+  if (matchMedia('(max-width: 720px)').matches) {
+    const heroEl = document.getElementById('home');
+    if (heroEl) heroEl.setAttribute('data-fx-filmstrip-opacity', '0.5');
+  }
+  function hostFor(key) { return document.querySelector(`[data-fx-section="${key}"]`) || document.getElementById(key); }
+  // film-fx.js is loaded with a deferred script tag (see index.html) and starts effects on its own.
+  // Effects for sections added here are started once the content is in place; init() is safe to repeat.
+  function startFx() {
+    if (window.FilmFX) window.FilmFX.init(document);
+    else addEventListener('load', () => window.FilmFX && window.FilmFX.init(document), { once: true });
   }
   function applyFX() {
     const cfg = getFxConfig();
@@ -494,6 +514,6 @@
         host.setAttribute(`data-fx-${name}-${kebab(o)}`, Array.isArray(v) ? JSON.stringify(v) : fmtNum(v));
       }
     }
-    if (reduce.matches) loadFx(); else scheduleFx();
+    startFx();
   }
 })();

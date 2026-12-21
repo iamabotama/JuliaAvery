@@ -44,18 +44,23 @@
 <main id="main">
 
   <!-- HOME / HERO -->
-  <section class="hero" id="home" aria-labelledby="heroTitle">
+  <section class="hero" id="home" aria-labelledby="heroTitle"
+    data-film-fx="filmstrip dust"
+    data-fx-filmstrip-rows="3"
+    data-fx-filmstrip-opacity="0.75"
+    data-fx-intensity="0.55"
+    data-fx-brightness="0.6"
+    data-fx-z="1">
     <div class="hero-bg" aria-hidden="true">
       <img class="hero-img" src="assets/img/hero-960.webp" srcset="assets/img/hero-960.webp 960w, assets/img/hero-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1024" fetchpriority="high">
       <div class="hero-depth" style="background-image:url(assets/img/stills/bw06-1280.webp)"></div>
       <span class="fog fog-a"></span><span class="fog fog-b"></span><span class="fog fog-c"></span>
       <div class="hero-vignette"></div>
     </div>
-    <div class="hero-fx" data-fx-section="hero" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <p class="eyebrow hero-eyebrow rv" data-bind="hero.eyebrow">Writer · Director</p>
-      <h1 class="hero-title" id="heroTitle"><span>Short films with a dark </span><span>t<span class="blue">w</span>ist</span><span class="drip-host">.<span class="drip" aria-hidden="true"></span></span></h1>
-      <p class="hero-teaser rv" data-bind="hero.teaser">Writer and director of dark short films, and a screenwriter of horror and drama for film and television. Her stories find the fatalism, and the black humor, underneath growing up.</p>
+      <h1 class="hero-title" id="heroTitle"><span>Little </span><span><span class="blue">T</span>ragedie<span class="drip-host">s<span class="drip" aria-hidden="true"></span></span></span><span>.</span></h1>
+      <p class="hero-teaser rv" data-bind="hero.teaser">Short films by Julia Avery, with a noir slant.</p>
       <div class="hero-ctas rv">
         <a class="btn btn-primary" href="#films">Watch films</a>
         <a class="link-red" href="#about">About Julia</a>
@@ -200,5 +205,6 @@
 
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/film-fx.js" defer></script>
 </body>
 </html>

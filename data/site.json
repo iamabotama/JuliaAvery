@@ -42,12 +42,12 @@
  ],
  "hero": {
   "eyebrow": "Writer · Director",
-  "title_before": "Short films with a dark ",
-  "title_word": "twist",
-  "title_blue_index": 1,
-  "title_drip_index": 2,
+  "title_before": "Little ",
+  "title_word": "Tragedies",
+  "title_blue_index": 0,
+  "title_drip_index": 8,
   "title_after": ".",
-  "teaser": "Writer and director of dark short films, and a screenwriter of horror and drama for film and television. Her stories find the fatalism, and the black humor, underneath growing up.",
+  "teaser": "Short films by Julia Avery, with a noir slant.",
   "primary_cta": {
    "label": "Watch films",
    "href": "#films"
@@ -84,9 +84,9 @@
    }
   ],
   "image": {
-   "id": "c22",
-   "alt": "A hooded figure in red stands before a wrought-iron fence and a pale gothic building",
-   "position": "50% 30%"
+   "id": "p01",
+   "alt": "Julia Avery in a Polaroid-style photo, wearing glasses",
+   "position": "50% 25%"
   },
   "quote": "Julia’s writing explores the burden of femininity.",
   "quote_source": "From Julia’s bio",

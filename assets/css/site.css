@@ -275,19 +275,25 @@ html.motion-off .rv { opacity: 1; transform: none; transition: none; }
     radial-gradient(130% 90% at 50% 38%, transparent 40%, rgba(10, 10, 12, .6) 100%),
     linear-gradient(180deg, rgba(10, 10, 12, .45) 0%, transparent 22%, transparent 55%, rgba(10, 10, 12, .8) 100%);
 }
-.hero-fx, .writing-fx { position: absolute; inset: 0; pointer-events: none; }
-.hero-fx { z-index: 1; }
+.writing-fx { position: absolute; inset: 0; pointer-events: none; }
 .writing-fx { z-index: 3; }
 
 .hero-inner { position: relative; z-index: 2; will-change: transform, opacity; }
 .hero-eyebrow { margin-bottom: 26px; }
 .hero-title {
   font-family: var(--font-display); font-size: clamp(33px, 6.4vw, 100px); font-weight: var(--display-weight); letter-spacing: var(--display-track); line-height: 1.06; text-transform: uppercase;
-  color: var(--ink); text-shadow: 0 4px 60px rgba(0, 0, 0, .55); max-width: 14ch;
+  color: var(--ink); text-shadow: 0 4px 60px rgba(0, 0, 0, .55); max-width: 15ch;
 }
 .hero-title .blue { color: var(--blue); text-shadow: 0 0 40px rgba(74, 144, 226, .35); }
 .hero-title .drip { top: .02em; height: .62em; }
-.hero-teaser { margin-top: 30px; max-width: 48ch; font-size: clamp(16px, 1.4vw, 19px); color: #CBC9C5; }
+.hero-teaser { margin-top: clamp(40px, 4.4vw, 74px); max-width: 44ch; font-size: clamp(17px, 1.5vw, 21px); letter-spacing: .01em; color: var(--ink); }
+/* film-fx draws on #home (the script's canvas sits at z-index 1); the photo stays behind it, content on top */
+#home > .hero-bg { position: absolute; inset: -6% 0; z-index: 0; }
+#home > .hero-inner { z-index: 2; }
+#home > .scroll-cue { position: absolute; z-index: 2; }
+/* the hero drip falls from one letter, below its baseline */
+.hero-title .drip { top: .76em; height: .42em; width: .1em; }
+.hero-title .drip::before { width: .026em; margin-left: -.013em; }
 .hero-ctas { margin-top: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; }
 
 .scroll-cue { position: absolute; left: 50%; bottom: 26px; z-index: 2; width: 1px; height: 56px; transform: translateX(-50%); background: linear-gradient(180deg, transparent, rgba(232,230,227,.35)); overflow: visible; }
@@ -581,8 +587,9 @@ section > .wrap { position: relative; z-index: 1; }
   :root { --fs-body: 16px; }
   .nav-inner { height: 60px; }
   .hero { padding-bottom: 96px; }
-  .hero-title { font-size: clamp(46px, 14.5vw, 76px); }
-  .hero-teaser { font-size: 16px; }
+  .hero-title { font-size: clamp(34px, 9.6vw, 56px); }
+  .hero-teaser { font-size: 17px; margin-top: 44px; }
+  .hero-title { max-width: 20ch; }
   .btn { width: 100%; }
   .hero-ctas .link-red { width: auto; }
   .film-grid { grid-template-columns: 1fr; }

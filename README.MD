@@ -27,7 +27,8 @@ Everything is in `data/site.json`. Edit the text there; `index.html` doesn't nee
 | Task | Where |
 |---|---|
 | Change the name on the site | `site.name` (the bio uses "Julia" so it stays correct) |
-| Edit the bio, teaser, headings | `about.bio`, `hero.teaser`, the `*_heading` objects |
+| Edit the bio, subline, headings | `about.bio`, `hero.teaser` (the hero subline), the `*_heading` objects |
+| Change the hero headline | `hero.title_before` / `title_word` / `title_after`; the blue letter is `title_blue_index` and the drip falls from `title_drip_index` (a character position in `title_word`) |
 | Add or reorder films | `films` array. `featured: true` gives the crimson title and a 2-column card; `wide: true` gives a 2-column card |
 | Add a script teaser | `scripts` array. `drip: true` puts the blood drip on the title (only one should have it) |
 | Show the Awards section | `awards.enabled`: `true` (fills in the nav tab too) |
@@ -38,7 +39,11 @@ Image ids: `c01`–`c28` are the color stills, `bw01`–`bw12` are the black-and
 
 ## Tuning the film effects
 
-The ambient effects are configured per section in `assets/js/config.js`: drifting dust on the hero, films and About; the sliding film strip (with its knife and girl frames) behind the About section; the soft flicker on Writing; and the blank-leader grain on Contact. A projector-beam effect is also in the library if you want it back.
+`assets/js/film-fx.js` is Claude's effects package, loaded once with a deferred script tag at the end of `index.html` and used exactly as provided. It starts every element with `data-film-fx` on its own and lifts that section's content above its canvas.
+
+- **Hero:** `filmstrip dust` is set as attributes on `<section id="home">` (three crossing strips, one animated frame in five: vampire, girl, screaming woman, door, street lamp; light dust). These are the spec values: `rows 3`, `filmstrip opacity 0.75`, `intensity 0.55`, `brightness 0.6`. Phones (≤720px) get `filmstrip opacity 0.5` so the strips stay behind the headline.
+- **Other sections:** dust on About, films and Contact (Contact uses `mode="leader"`), flicker on Writing, plus a film strip behind About. These are set in `assets/js/config.js`, which `site.js` turns into the same `data-fx-*` attributes. The library also has `beam` and `fog` if you want them.
+- Reduced motion, the 3-flashes-per-second strobe cap and off-screen pausing are all handled by the script; don't override them.
 
 To tune them by eye, open **`/lab/`** on the deployed site (for example `https://juliaavery.com/lab/`):
 
@@ -59,7 +64,7 @@ Fonts are three self-hosted variable files (SIL Open Font License): Inter for bo
 ## Placeholders to replace before launch
 
 1. **Name.** Site uses "Julia Avery" (from the domain). Her materials use Julia Scher. Change `site.name` if needed.
-2. **Portrait.** The About image is a still (a hooded figure in red) tagged as a placeholder; a real portrait of Julia was requested. Update `about.image` and set `portrait_todo: false` to hide the tag.
+2. **Portrait.** The About image is Julia's Polaroid-style photo (still tagged as a placeholder). When a professional portrait arrives, swap it in and set `portrait_todo: false` to hide the tag.
 3. **Film mappings.** Stills were unlabeled. Woman In Red, Punching Bag and New Year's Eve posters are best guesses; Luna is tentatively matched to the black-and-white set. Runtimes and genres are placeholders ("Runtime TBC" / short, thriller, drama).
 4. **Find A Penny** has no still yet; it shows a placeholder poster.
 5. **Clip durations** are not shown (YouTube blocked automated metadata). Fill `clips[].duration`, e.g. `"12:04"`.

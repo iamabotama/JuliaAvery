@@ -16,9 +16,11 @@
  *   dust      Dust specks, hairs, scratches, grain and gate flicker. mode: 'dark' (default) or 'leader'
  *             (dirty beige blank film with sprocket tracks on the sides).
  *   flicker   Projector light flicker with optional horror strobe bursts and a one-flash apparition.
- *   filmstrip Film strips sliding across, frames sometimes play a short sequence: a knife coming down,
- *             or a girl standing still who jumps closer frame by frame.
+ *   filmstrip Film strips sliding across; each frame plays its own small loop as it passes: a gaunt
+ *             vampire raising clawed hands, a girl who jumps closer, a screaming woman who faints, a door creaking
+ *             open, a sputtering lamp. One frame in every `every` (default 5) is animated.
  *   beam      Projector light cone with drifting motes; can follow the mouse.
+ *   fog       Low-lying gray-blue ground fog drifting left to right in parallax layers.
  *
  * Shared options (all 0..1 unless noted):
  *   intensity  how much happens (counts, frequency)
@@ -105,30 +107,105 @@
       ctx.fillRect(cx - H * 0.06, baseY - H * 0.23, H * 0.035, H * 0.23);
       ctx.fillRect(cx + H * 0.025, baseY - H * 0.23, H * 0.035, H * 0.23);
     },
-    knife(ctx, cx, tipY, L, color, glint) {    // blade pointing down
-      const w = L * 0.17, top = tipY - L;
-      ctx.fillStyle = color;
+    vampire(ctx, cx, base, H, color, p) {    // gaunt bald figure in profile facing right; p 0..1 raises the clawed hands
+      ctx.fillStyle = color; ctx.strokeStyle = color;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      // narrow long coat, hunched back
       ctx.beginPath();
-      ctx.moveTo(cx - w / 2, top);
-      ctx.lineTo(cx + w / 2, top);
-      ctx.lineTo(cx + w / 2, tipY - L * 0.32);
-      ctx.quadraticCurveTo(cx + w * 0.35, tipY - L * 0.08, cx - w * 0.1, tipY);
-      ctx.lineTo(cx - w / 2, tipY - L * 0.2);
-      ctx.closePath();
-      ctx.fill();
-      if (glint) {
-        ctx.strokeStyle = glint;
-        ctx.lineWidth = Math.max(1, L * 0.012);
-        ctx.beginPath();
-        ctx.moveTo(cx + w / 2, top + L * 0.05);
-        ctx.lineTo(cx + w / 2, tipY - L * 0.32);
-        ctx.quadraticCurveTo(cx + w * 0.35, tipY - L * 0.08, cx - w * 0.1, tipY);
-        ctx.stroke();
+      ctx.moveTo(cx - H * 0.12, base);
+      ctx.lineTo(cx - H * 0.085, base - H * 0.5);
+      ctx.quadraticCurveTo(cx - H * 0.1, base - H * 0.74, cx - H * 0.025, base - H * 0.79);
+      ctx.lineTo(cx + H * 0.025, base - H * 0.77);
+      ctx.quadraticCurveTo(cx + H * 0.06, base - H * 0.72, cx + H * 0.055, base - H * 0.5);
+      ctx.lineTo(cx + H * 0.085, base);
+      ctx.closePath(); ctx.fill();
+      // thin neck, tall bald head pushed forward
+      const hx = cx + H * 0.04, hy = base - H * 0.885;
+      ctx.lineWidth = H * 0.028;
+      ctx.beginPath(); ctx.moveTo(cx, base - H * 0.77); ctx.lineTo(hx - H * 0.012, hy + H * 0.05); ctx.stroke();
+      ctx.save(); ctx.translate(hx, hy); ctx.rotate(0.28);
+      ctx.beginPath(); ctx.ellipse(0, 0, H * 0.042, H * 0.078, 0, 0, TAU); ctx.fill();
+      ctx.restore();
+      ctx.beginPath();                              // hooked nose
+      ctx.moveTo(hx + H * 0.03, hy - H * 0.005);
+      ctx.quadraticCurveTo(hx + H * 0.07, hy + H * 0.02, hx + H * 0.055, hy + H * 0.04);
+      ctx.lineTo(hx + H * 0.035, hy + H * 0.035);
+      ctx.closePath(); ctx.fill();
+      ctx.beginPath();                              // pointed ear, swept back
+      ctx.moveTo(hx - H * 0.025, hy + H * 0.005);
+      ctx.lineTo(hx - H * 0.06, hy - H * 0.05);
+      ctx.lineTo(hx - H * 0.012, hy - H * 0.025);
+      ctx.closePath(); ctx.fill();
+      // two arms, the far one a beat behind
+      [[0, p], [H * -0.02, Math.max(0, p - 0.12)]].forEach(([dx, q]) => {
+        const sx = cx + H * 0.025 + dx, sy = base - H * 0.71;
+        const a1 = lerp(1.5, -0.8, q);              // upper arm: hanging -> raised up and forward
+        const a2 = a1 + lerp(-0.1, 1.05, q);        // forearm, wrist drooping as it rises
+        const ex = sx + Math.cos(a1) * H * 0.21, ey = sy + Math.sin(a1) * H * 0.21;
+        const wx = ex + Math.cos(a2) * H * 0.19, wy = ey + Math.sin(a2) * H * 0.19;
+        ctx.lineWidth = H * 0.024;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.lineTo(wx, wy); ctx.stroke();
+        const spread = lerp(0.2, 0.6, q), fl = H * lerp(0.09, 0.13, q);
+        ctx.lineWidth = H * 0.008;
+        for (let f = 0; f < 4; f++) {               // long curling claws
+          const fa = a2 + 0.35 + (f - 1.5) * spread * 0.5;
+          const mx = wx + Math.cos(fa - 0.3) * fl * 0.55, my = wy + Math.sin(fa - 0.3) * fl * 0.55;
+          const tx = wx + Math.cos(fa + 0.35) * fl, ty = wy + Math.sin(fa + 0.35) * fl;
+          ctx.beginPath(); ctx.moveTo(wx, wy); ctx.quadraticCurveTo(mx, my, tx, ty); ctx.stroke();
+        }
+      });
+    },
+    scream(ctx, cx, base, H, color, c, hole) {     // 1950s scream queen, profile facing right. c 0..1 through the loop:
+      // 0-.2 stands, .2-.5 hands fly to her face and she screams, .5-.72 swoons backward, .72-1 lies fainted
+      const sc = c < 0.2 ? 0 : c < 0.3 ? (c - 0.2) / 0.1 : c < 0.55 ? 1 : Math.max(0, 1 - (c - 0.55) / 0.15);
+      const fall = c < 0.5 ? 0 : c < 0.72 ? ((c - 0.5) / 0.22) ** 1.6 : 1;
+      const shake = c > 0.3 && c < 0.5 ? (hash(Math.floor(c * 400)) - 0.5) * H * 0.02 : 0;
+      ctx.save();
+      ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.translate(cx + shake, base);
+      ctx.rotate(-fall * 1.42);                     // topples backward around her heels
+      const U = H;
+      // legs and heels
+      ctx.fillRect(-U * 0.035, -U * 0.24, U * 0.025, U * 0.24);
+      ctx.fillRect(U * 0.01, -U * 0.24, U * 0.025, U * 0.24);
+      // full 50s skirt, cinched waist, fitted bodice
+      ctx.beginPath();
+      ctx.moveTo(-U * 0.035, -U * 0.52);
+      ctx.quadraticCurveTo(-U * 0.13, -U * 0.36, -U * 0.12, -U * 0.22);
+      ctx.lineTo(U * 0.12, -U * 0.22);
+      ctx.quadraticCurveTo(U * 0.13, -U * 0.36, U * 0.035, -U * 0.52);
+      ctx.lineTo(U * 0.06, -U * 0.72);
+      ctx.quadraticCurveTo(U * 0.0, -U * 0.76, -U * 0.055, -U * 0.72);
+      ctx.closePath(); ctx.fill();
+      // neck
+      ctx.lineWidth = U * 0.026;
+      ctx.beginPath(); ctx.moveTo(0, -U * 0.73); ctx.lineTo(U * 0.005, -U * 0.79); ctx.stroke();
+      // head tips back as she screams
+      ctx.save();
+      ctx.translate(U * 0.005, -U * 0.79);
+      ctx.rotate(-sc * 0.38 - fall * 0.2);
+      ctx.beginPath(); ctx.ellipse(U * 0.012, -U * 0.05, U * 0.042, U * 0.052, 0.15, 0, TAU); ctx.fill();   // face
+      ctx.beginPath(); ctx.arc(-U * 0.012, -U * 0.058, U * 0.05, Math.PI * 0.45, Math.PI * 1.75); ctx.fill(); // curled bob
+      ctx.beginPath(); ctx.arc(-U * 0.04, -U * 0.012, U * 0.026, 0, TAU); ctx.fill();                       // curl at the nape
+      ctx.beginPath(); ctx.arc(U * 0.03, -U * 0.1, U * 0.022, 0, TAU); ctx.fill();                          // front wave
+      if (sc > 0.05 && hole) {                      // open mouth: a notch of background in the profile
+        ctx.fillStyle = hole;
+        ctx.beginPath(); ctx.ellipse(U * 0.052, -U * 0.03, U * 0.016 * sc, U * 0.022 * sc, 0.2, 0, TAU); ctx.fill();
+        ctx.fillStyle = color;
       }
-      ctx.fillStyle = color;
-      ctx.fillRect(cx - w * 0.95, top - L * 0.04, w * 1.9, L * 0.05);   // guard
-      ctx.fillRect(cx - w * 0.38, top - L * 0.46, w * 0.76, L * 0.43);  // handle
-      ctx.beginPath(); ctx.arc(cx, top - L * 0.46, w * 0.38, 0, TAU); ctx.fill();
+      ctx.restore();
+      // arms: down at her sides -> hands pressed to her cheeks, elbows out -> flung loose as she falls
+      const lim = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+      [[0, 1], [-U * 0.02, 0.9]].forEach(([dx, k]) => {
+        const sh = [U * 0.02 + dx, -U * 0.71];
+        let el = lim([U * 0.03 + dx, -U * 0.58], [U * 0.11 + dx, -U * 0.66], sc * k);
+        let hd = lim([U * 0.04 + dx, -U * 0.46], [U * 0.07 + dx, -U * 0.8], sc * k);
+        if (fall > 0) { el = lim(el, [U * 0.06 + dx, -U * 0.84], fall); hd = lim(hd, [U * 0.03 + dx, -U * 0.97], fall); }
+        ctx.lineWidth = U * 0.022;
+        ctx.beginPath(); ctx.moveTo(sh[0], sh[1]); ctx.lineTo(el[0], el[1]); ctx.lineTo(hd[0], hd[1]); ctx.stroke();
+        ctx.beginPath(); ctx.arc(hd[0], hd[1], U * 0.016, 0, TAU); ctx.fill();
+      });
+      ctx.restore();
     },
     lamp(ctx, cx, baseY, H, color, glow) {
       ctx.fillStyle = color;
@@ -141,11 +218,16 @@
         ctx.fillRect(cx - H * 0.4, baseY - H * 1.35, H * 0.8, H * 0.8);
       }
     },
-    door(ctx, cx, baseY, H, color, gap) {      // dark doorway with a sliver of light
+    door(ctx, cx, baseY, H, color, gap, open = 0.15) {   // dark doorway; open 0..1 widens the light
       ctx.fillStyle = color;
       ctx.fillRect(cx - H * 0.22, baseY - H, H * 0.44, H);
+      const gw = H * lerp(0.02, 0.34, open);
       ctx.fillStyle = gap;
-      ctx.fillRect(cx + H * 0.12, baseY - H * 0.97, H * 0.05, H * 0.97);
+      ctx.fillRect(cx + H * 0.2 - gw, baseY - H * 0.97, gw, H * 0.97);
+      ctx.beginPath();                          // light spilling across the floor
+      ctx.moveTo(cx + H * 0.2 - gw, baseY); ctx.lineTo(cx + H * 0.2, baseY);
+      ctx.lineTo(cx + H * 0.2 + gw * 1.6, baseY + H * 0.2); ctx.lineTo(cx + H * 0.2 - gw * 1.4, baseY + H * 0.2);
+      ctx.closePath(); ctx.globalAlpha *= 0.5; ctx.fill(); ctx.globalAlpha /= 0.5;
     }
   };
 
@@ -436,7 +518,7 @@
   // ---------- FILM STRIP ----------
   class FilmStrip extends Layer {
     constructor(host, opts) {
-      super(host, opts, { rows: 2, angle: -8, size: 0.32, pxPerSec: 55, parallax: 0.25, events: ['knife', 'girl'], crimson: true });
+      super(host, opts, { rows: 3, angle: -8, size: 0.32, pxPerSec: 55, parallax: 0.25, events: ['vampire', 'girl', 'scream', 'door', 'lamp'], every: 5 });
       this.onScroll = () => { this.scrollY = global.scrollY; if (reduceMotion.matches) this.frame(0); };
       global.addEventListener('scroll', this.onScroll, { passive: true });
       this.scrollY = global.scrollY;
@@ -448,7 +530,7 @@
       this.acc += dt;
       if (this.acc > 1 / 16) { this.acc = 0; this.fl = rand(0.88, 1.06); }
       for (let r = 0; r < rows; r++) {
-        const yFrac = rows === 1 ? 0.5 : 0.22 + (0.56 * r) / (rows - 1);
+        const yFrac = rows === 1 ? 0.5 : 0.32 + (0.36 * r) / (rows - 1);   // close together so the strips cross and overlap
         const dir = r % 2 ? -1 : 1;
         const H = Math.min(h * o.size, 260) * (r % 2 ? 0.82 : 1);
         const v = o.pxPerSec * (r % 2 ? 0.75 : 1);
@@ -487,11 +569,12 @@
     }
     frameContent(ctx, x, y, fw, fh, n, seed) {
       const o = this.o, B = o.brightness, I = o.intensity;
-      const block = Math.floor(n / 8), k = ((n % 8) + 8) % 8;
-      const hb = hash(block * 31 + seed);
+      // each frame plays its own little loop as it slides by (stepped like film, 8 fps)
       const evList = o.events || [];
-      const isEvent = evList.length && hb < I * 0.75 && k >= 1 && k <= 5;
-      const ev = isEvent ? evList[Math.floor(hash(block * 7 + seed + 3) * evList.length)] : null;
+      const every = Math.max(1, Math.round(o.every)), grp = Math.floor(n / every);
+      const hasAnim = evList.length && ((n % every) + every) % every === Math.floor(hash(grp * 31 + seed) * every);
+      const ev = hasAnim ? evList[Math.floor(hash(n * 7 + seed + 3) * evList.length)] : null;
+      const tt = Math.floor(this.t * 8) / 8 + hash(n * 19 + seed) * 10;
       const exp = lerp(0.22, 0.78, B) * this.fl * (0.85 + 0.3 * hash(n * 13 + seed));
       ctx.save();
       roundRect(ctx, x, y, fw, fh, fh * 0.04);
@@ -504,24 +587,24 @@
       ctx.fillRect(x, y, fw, fh);
       const ink = 'rgba(4,5,8,0.92)';
       const cx = x + fw / 2, base = y + fh * 0.96;
-      if (ev === 'knife') {
-        const p = (k - 1) / 4;                                // 0..1 across the sequence
-        Draw.knife(ctx, cx + fw * 0.05, lerp(y + fh * 0.18, y + fh * 0.9, p * p), fh * 0.6, ink, `rgba(220,230,255,${0.5 * B})`);
-        if (k === 5 && o.crimson) {                           // one restrained drop
-          ctx.fillStyle = 'rgba(196,30,58,0.85)';
-          ctx.beginPath(); ctx.arc(cx - fw * 0.02, y + fh * 0.93, fh * 0.03, 0, TAU); ctx.fill();
-        }
-      } else if (ev === 'girl') {
-        const scales = [0.34, 0.35, 0.36, 0.62, 0.98];      // still, still, still, closer, right there
-        const s = scales[k - 1];
+      if (ev === 'vampire') {                               // hands rise, claws open, hold, sink: 4 s loop
+        const c = (tt / 4) % 1;
+        const p = c < 0.4 ? c / 0.4 : c < 0.6 ? 1 : c < 0.9 ? 1 - (c - 0.6) / 0.3 : 0;
+        Draw.vampire(ctx, x + fw * 0.4, y + fh * 1.02, fh * 0.95, ink, p);
+      } else if (ev === 'girl') {                           // stands still... then jumps closer: 5 s loop
+        const c = (tt / 5) % 1;
+        const s = c < 0.55 ? 0.34 : c < 0.8 ? 0.62 : 0.98;
         Draw.girl(ctx, cx, y + fh * (0.78 + s * 0.24), fh * s, ink);
-      } else {
-        const r = hash(n * 17 + seed + 5);
-        if (r < 0.22) Draw.lamp(ctx, x + fw * 0.7, base, fh * 0.75, ink, `rgba(230,235,255,${0.35 * B})`);
-        else if (r < 0.36) Draw.door(ctx, cx, base, fh * 0.7, ink, `rgba(225,230,245,${0.5 * B})`);
-        else if (r < 0.48) {                                  // horizon
-          ctx.fillStyle = ink; ctx.fillRect(x, y + fh * 0.72, fw, fh * 0.3);
-        }
+      } else if (ev === 'scream') {                         // screams, then faints: 6 s loop
+        Draw.scream(ctx, x + fw * 0.5, y + fh * 0.97, fh * 0.92, ink, (tt / 6) % 1, `rgb(${c1 - 14},${c1 - 6},${c1 + 10})`);
+      } else if (ev === 'door') {                           // creaks open, then slams: 6 s loop
+        const c = (tt / 6) % 1;
+        Draw.door(ctx, cx, y + fh * 0.88, fh * 0.7, ink, `rgba(225,230,245,${0.55 * B})`, c < 0.85 ? c / 0.85 : 0);
+      } else if (ev === 'lamp') {                           // street lamp that sputters
+        const on = hash(Math.floor(tt * 8) + n * 101) > 0.25;
+        Draw.lamp(ctx, x + fw * 0.7, base, fh * 0.75, ink, on ? `rgba(230,235,255,${0.45 * B})` : null);
+      } else if (hash(n * 17 + seed + 5) < 0.3) {           // still horizon
+        ctx.fillStyle = ink; ctx.fillRect(x, y + fh * 0.72, fw, fh * 0.3);
       }
       // frame grit
       ctx.fillStyle = `rgba(10,10,12,${0.5})`;
@@ -605,8 +688,96 @@
     }
   }
 
+
+  // ---------- GROUND FOG ----------
+  // Separate cloud puffs drift left to right at depth-based speeds. Each puff is a sprite
+  // pre-rendered once; overlapping puffs add up, so the fog thickens where clouds cross.
+  class Fog extends Layer {
+    constructor(host, opts) {
+      super(host, opts, { height: 0.4, density: 0.5, color: [150, 172, 205], direction: 1, pxPerSec: 18, puffs: 14, haze: 0.25 });
+    }
+    init() { this.sprites = null; this.puffs = []; }
+    onSet(opts) {
+      if (opts.color) this.sprites = null;
+      if (opts.puffs !== undefined || opts.density !== undefined || opts.height !== undefined) this.seed(true);
+    }
+    onResize() { this.seed(false); }
+    makeSprites() {
+      const col = this.o.color;
+      this.sprites = [];
+      for (let k = 0; k < 6; k++) {
+        const W = 420, H = 150, c = document.createElement('canvas');
+        c.width = W; c.height = H;
+        const g = c.getContext('2d');
+        g.filter = 'blur(7px)';
+        const lobes = Math.floor(rand(5, 10));
+        for (let i = 0; i < lobes; i++) {         // a lumpy cloud: overlapping soft lobes, flatter at the bottom
+          const cx = W * rand(0.2, 0.8), cy = H * rand(0.45, 0.75);
+          const rx = W * rand(0.12, 0.28), ry = rx * rand(0.35, 0.6);
+          g.save(); g.translate(cx, cy); g.scale(1, ry / rx);
+          const gr = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+          gr.addColorStop(0, `rgba(${col},${rand(0.35, 0.6)})`);
+          gr.addColorStop(0.6, `rgba(${col},${rand(0.12, 0.22)})`);
+          gr.addColorStop(1, `rgba(${col},0)`);
+          g.fillStyle = gr; g.beginPath(); g.arc(0, 0, rx, 0, TAU); g.fill();
+          g.restore();
+        }
+        this.sprites.push(c);
+      }
+    }
+    spawn(p, anywhere) {
+      const o = this.o, w = this.w, h = this.h;
+      const depth = Math.random();                     // 0 = far, 1 = near
+      p.depth = depth;
+      p.sprite = Math.floor(rand(6));
+      p.wpx = lerp(0.35, 0.95, depth) * Math.max(380, w * 0.42) * rand(0.8, 1.2);
+      p.hpx = p.wpx * (150 / 420) * rand(0.7, 1.1);
+      const top = h * (1 - o.height);
+      p.y = lerp(top, h + p.hpx * 0.1, lerp(0.15, 1, depth) * rand(0.75, 1.05)) - p.hpx * 0.6;
+      p.v = lerp(0.45, 1.5, depth) * rand(0.8, 1.2);
+      p.a = lerp(0.45, 0.9, depth) * rand(0.6, 1);
+      p.ph = rand(TAU); p.flip = Math.random() < 0.5;
+      const dir = o.direction >= 0 ? 1 : -1;
+      p.x = anywhere ? rand(-p.wpx, w) : (dir > 0 ? -p.wpx - rand(w * 0.3) : w + rand(w * 0.3));
+      return p;
+    }
+    seed(force) {
+      if (!this.w) return;
+      const n = Math.round(this.o.puffs * (0.4 + this.o.density) * clamp(this.w / 1200, 0.5, 1.6));
+      if (force || this.puffs.length !== n) this.puffs = Array.from({ length: n }, () => this.spawn({}, true));
+      this.puffs.sort((p, q) => p.depth - q.depth);
+    }
+    draw(ctx, w, h, t, dt) {
+      const o = this.o, B = o.brightness, I = o.intensity, col = o.color;
+      if (!this.sprites) this.makeSprites();
+      if (!this.puffs.length) this.seed(true);
+      if (o.haze > 0) {                                // very faint floor haze
+        const fh = h * o.height * 0.6;
+        const g = ctx.createLinearGradient(0, h - fh, 0, h);
+        g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(1, `rgba(${col},${0.12 * o.haze * B})`);
+        ctx.fillStyle = g; ctx.fillRect(0, h - fh, w, fh);
+      }
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      const dir = o.direction >= 0 ? 1 : -1;
+      this.puffs.forEach(p => {
+        p.x += dir * o.pxPerSec * p.v * dt;
+        if ((dir > 0 && p.x > w) || (dir < 0 && p.x < -p.wpx)) this.spawn(p, false);
+        const breathe = 0.8 + 0.2 * Math.sin(t * 0.25 + p.ph);
+        const bob = Math.sin(t * 0.12 + p.ph) * p.hpx * 0.04;
+        ctx.globalAlpha = clamp(p.a * breathe * lerp(0.25, 1, I) * lerp(0.4, 1.3, B), 0, 1);
+        if (p.flip) {
+          ctx.save(); ctx.translate(p.x + p.wpx, 0); ctx.scale(-1, 1);
+          ctx.drawImage(this.sprites[p.sprite], 0, p.y + bob, p.wpx, p.hpx);
+          ctx.restore();
+        } else ctx.drawImage(this.sprites[p.sprite], p.x, p.y + bob, p.wpx, p.hpx);
+      });
+      ctx.restore();
+    }
+  }
+
   // ---------- registry ----------
-  const effects = { dust: Dust, flicker: Flicker, filmstrip: FilmStrip, beam: Beam };
+  const effects = { dust: Dust, flicker: Flicker, filmstrip: FilmStrip, beam: Beam, fog: Fog };
 
   function apply(el, name, opts) {
     const Cls = effects[name];
