@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FX Lab — juliaavery.com (not part of the live site)</title>
+<style>
+  :root { --bg:#0B0C10; --panel:#101219; --ink:#E8E6E3; --mute:#A8A6A3; --blue:#4A90E2; --deep:#1E3A5F; --red:#C41E3A; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 Inter, system-ui, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+  #bar {
+    position: fixed; top: 12px; left: 12px; z-index: 5; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    background: rgba(11,12,16,.88); border: 1px solid rgba(74,144,226,.35); border-radius: 10px; padding: 8px 12px;
+    backdrop-filter: blur(8px);
+  }
+  #bar b { font-weight: 700; margin-right: 6px; }
+  #bar .tag { font-size: 11px; color: var(--red); border: 1px solid rgba(196,30,58,.5); border-radius: 4px; padding: 2px 6px; letter-spacing: .08em; text-transform: uppercase; }
+  #panel {
+    position: fixed; top: 64px; right: 12px; bottom: 12px; width: 390px; max-width: calc(100vw - 24px); z-index: 5;
+    background: rgba(16,18,25,.94); border: 1px solid rgba(74,144,226,.35); border-radius: 10px; overflow: auto;
+    backdrop-filter: blur(10px); padding: 10px 14px 20px;
+  }
+  #panel.hide { display: none; }
+  button {
+    background: var(--deep); color: var(--ink); border: 1px solid var(--blue); border-radius: 6px; padding: 7px 12px;
+    font: inherit; font-size: 12.5px; cursor: pointer; min-height: 34px;
+  }
+  button:hover { background: var(--blue); }
+  button.ghost { background: transparent; border-color: rgba(74,144,226,.4); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  details { border-top: 1px solid rgba(74,144,226,.14); padding: 10px 0 6px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary small { color: var(--mute); font-weight: 400; font-size: 12px; }
+  h4 { margin: 10px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .14em; color: var(--blue); }
+  .row { display: grid; grid-template-columns: 86px minmax(0,1fr) 44px; gap: 10px; align-items: center; font-size: 12.5px; color: var(--mute); min-height: 30px; }
+  input[type=range] { width: 100%; accent-color: var(--blue); height: 26px; }
+  select { background: var(--bg); color: var(--ink); border: 1px solid rgba(74,144,226,.4); border-radius: 6px; font: inherit; font-size: 12.5px; padding: 3px 6px; }
+  code { display: block; margin-top: 8px; padding: 8px 10px; background: #06070a; border-radius: 6px; font-size: 11px; color: #9fc3ee; overflow-wrap: anywhere; user-select: all; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  #share { width: 100%; margin-top: 10px; padding: 8px; font: 11px/1.4 monospace; background: #06070a; color: #9fc3ee; border: 1px solid rgba(74,144,226,.3); border-radius: 6px; }
+  .note { color: var(--mute); font-size: 12px; margin: 6px 0 4px; }
+  #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--deep); border: 1px solid var(--blue); color: var(--ink); padding: 9px 16px; border-radius: 8px; opacity: 0; transition: opacity .3s; z-index: 9; pointer-events: none; }
+  #toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<iframe id="site" src="../index.html" title="juliaavery.com preview"></iframe>
+
+<div id="bar">
+  <b>FX Lab</b><span class="tag">not on the live site</span>
+  <button id="toggle">Hide panel</button>
+  <button id="reload" class="ghost">Reload preview</button>
+</div>
+
+<div id="panel">
+  <p class="note">Adjust each section live. <b>Save</b> keeps your settings in this browser. <b>Copy settings</b> gives a line for one section; <b>Download config.js</b> gives the whole file to replace <code style="display:inline;padding:1px 4px">assets/js/config.js</code>.</p>
+  <div class="btns">
+    <button id="save">Save</button>
+    <button id="reset" class="ghost">Reset to defaults</button>
+    <button id="copyCfg">Copy config.js</button>
+    <button id="dlCfg" class="ghost">Download config.js</button>
+  </div>
+  <div class="btns">
+    <button id="shareBtn" class="ghost">Make share link</button>
+    <button id="previewBtn" class="ghost">Preview saved in site tab</button>
+  </div>
+  <input id="share" readonly hidden>
+  <div id="controls"></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="lab.js"></script>
+</body>
+</html>

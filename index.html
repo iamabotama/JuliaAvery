@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julia Avery — Short films with a dark twist</title>
+<meta name="description" content="Julia Avery is a writer and director of dark short films and a screenwriter of horror and drama for film and television.">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juliaavery.com/">
+<meta property="og:title" content="Julia Avery — Short films with a dark twist">
+<meta property="og:description" content="Writer and director of dark short films; screenwriter of horror and drama for film and television.">
+<meta property="og:image" content="https://juliaavery.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-960.webp" imagesrcset="assets/img/hero-960.webp 960w, assets/img/hero-1920.webp 1920w" imagesizes="100vw">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="topbar">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="Julia Avery, back to top"><span class="brand-name" data-bind="name">Julia Avery</span><span class="brand-dot" aria-hidden="true"></span></a>
+    <nav class="tabs" aria-label="Sections" id="tabs"></nav>
+    <a class="nav-yt" data-bind-href="socials.youtube" href="https://www.youtube.com/@juliaascherr" target="_blank" rel="noopener" aria-label="YouTube channel (opens in a new tab)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav id="mobileTabs" aria-label="Sections (mobile)"></nav>
+  <div class="mobile-foot">
+    <a data-bind-href="socials.youtube" href="https://www.youtube.com/@juliaascherr" target="_blank" rel="noopener">YouTube</a>
+    <span data-bind="tagline"></span>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- HOME / HERO -->
+  <section class="hero" id="home" aria-labelledby="heroTitle">
+    <div class="hero-bg" aria-hidden="true">
+      <img class="hero-img" src="assets/img/hero-960.webp" srcset="assets/img/hero-960.webp 960w, assets/img/hero-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1024" fetchpriority="high">
+      <div class="hero-depth" style="background-image:url(assets/img/stills/bw06-1280.webp)"></div>
+      <span class="fog fog-a"></span><span class="fog fog-b"></span><span class="fog fog-c"></span>
+      <div class="hero-vignette"></div>
+    </div>
+    <div class="hero-fx" data-fx-section="hero" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow hero-eyebrow rv" data-bind="hero.eyebrow">Writer · Director</p>
+      <h1 class="hero-title" id="heroTitle"><span>Short films with a dark </span><span>t<span class="blue">w</span>ist</span><span class="drip-host">.<span class="drip" aria-hidden="true"></span></span></h1>
+      <p class="hero-teaser rv" data-bind="hero.teaser">Writer and director of dark short films, and a screenwriter of horror and drama for film and television. Her stories find the fatalism, and the black humor, underneath growing up.</p>
+      <div class="hero-ctas rv">
+        <a class="btn btn-primary" href="#films">Watch films</a>
+        <a class="link-red" href="#about">About Julia</a>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about" data-film-fx="" aria-labelledby="aboutHeading">
+    <div class="splatter" aria-hidden="true"></div>
+    <div class="about-beam" data-fx-section="about-beam" aria-hidden="true"></div>
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <p class="eyebrow rv" data-bind="about.eyebrow">About</p>
+        <h2 class="h2 rv" id="aboutHeading"></h2>
+        <div class="about-bio" id="aboutBio"></div>
+        <ul class="facts rv" id="aboutFacts"></ul>
+      </div>
+      <figure class="about-figure rv" id="aboutFigure">
+        <div class="about-img-wrap"><img id="aboutImg" class="about-img" alt="" width="640" height="356" loading="lazy" decoding="async"></div>
+        <figcaption class="about-quote" id="aboutQuote"></figcaption>
+        <span class="todo-tag" id="portraitTodo" hidden>Placeholder image: portrait of Julia still needed</span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FILMS -->
+  <section class="films" id="films" data-film-fx="" aria-labelledby="filmsHeading">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow rv" data-bind="films_heading.eyebrow">Selected work</p>
+        <h2 class="h2 rv" id="filmsHeading"></h2>
+        <p class="sec-note rv" data-bind="films_heading.note"></p>
+      </header>
+      <div class="film-grid" id="filmGrid"></div>
+
+      <header class="sec-sub">
+        <h3 class="h3 rv" data-bind="crew_heading.heading">On other people’s sets.</h3>
+      </header>
+      <ul class="crew-list" id="crewList"></ul>
+
+      <header class="sec-sub">
+        <h3 class="h3 rv" data-bind="gallery_heading.heading">Other frames.</h3>
+      </header>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- CLIPS -->
+  <section class="clips" id="clips" aria-labelledby="clipsHeading">
+    <div class="wrap sec-head">
+      <p class="eyebrow rv" data-bind="clips_heading.eyebrow">Clips</p>
+      <h2 class="h2 rv" id="clipsHeading"></h2>
+      <p class="sec-note rv" data-bind="clips_heading.sub"></p>
+    </div>
+    <div class="strip" id="strip" tabindex="0" role="region" aria-label="Video clips. Use arrow keys or swipe to browse.">
+      <div class="strip-track" id="stripTrack"></div>
+    </div>
+    <div class="wrap clips-foot rv">
+      <a class="btn btn-primary" id="channelBtn" href="https://www.youtube.com/@juliaascherr" target="_blank" rel="noopener">Visit channel</a>
+      <span class="hint">Drag, swipe, or use arrow keys</span>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section class="writing" id="writing" aria-labelledby="writingHeading">
+    <div class="splatter splatter-2" aria-hidden="true"></div>
+    <div class="writing-fx" data-fx-section="writing" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow rv" data-bind="writing_heading.eyebrow">Writing</p>
+        <h2 class="h2 rv" id="writingHeading"></h2>
+        <p class="sec-note rv" data-bind="writing_heading.sub"></p>
+      </header>
+      <div class="script-grid" id="scriptGrid"></div>
+      <div class="script-cta rv" id="scriptCta"></div>
+    </div>
+  </section>
+
+  <!-- AWARDS (hidden by default; data/site.json -> awards.enabled) -->
+  <section class="awards" id="awards" hidden aria-labelledby="awardsHeading">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow rv" data-bind="awards.heading.eyebrow">Awards &amp; recognition</p>
+        <h2 class="h2 rv" id="awardsHeading" data-bind="awards.heading.heading"></h2>
+      </header>
+      <ul class="award-grid" id="awardGrid"></ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" data-film-fx="" aria-labelledby="contactHeading">
+    <div class="wrap contact-inner">
+      <p class="eyebrow contact-eyebrow rv" data-bind="contact.eyebrow">Contact</p>
+      <h2 class="h2 contact-title rv" id="contactHeading" data-bind="contact.heading"></h2>
+      <p class="contact-text rv" data-bind="contact.text"></p>
+      <div class="reveal-box rv" id="revealBox">
+        <button class="btn btn-dark" id="revealBtn" type="button">Reveal email</button>
+        <div id="turnstile"></div>
+        <a class="email-link" id="emailLink" hidden></a>
+      </div>
+      <ul class="socials rv" id="socials"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span class="footer-name" data-bind="name">Julia Avery</span>
+    <span class="footer-tag" data-bind="tagline"></span>
+    <span class="footer-copy"><span data-bind="footer_note">© 2026</span> Julia Avery. All rights reserved.</span>
+  </div>
+</footer>
+
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- Film detail dialog -->
+<dialog class="dlg film-dlg" id="filmDlg" aria-labelledby="filmDlgTitle">
+  <div class="dlg-body" id="filmDlgBody"></div>
+  <button class="dlg-close" type="button" aria-label="Close" data-close>&times;</button>
+</dialog>
+
+<!-- Script teaser dialog -->
+<dialog class="dlg script-dlg" id="scriptDlg" aria-labelledby="scriptDlgTitle">
+  <div class="dlg-body" id="scriptDlgBody"></div>
+  <button class="dlg-close" type="button" aria-label="Close" data-close>&times;</button>
+</dialog>
+
+<!-- Video lightbox -->
+<dialog class="dlg video-dlg" id="videoDlg" aria-labelledby="videoDlgTitle">
+  <h2 class="sr-only" id="videoDlgTitle">Video</h2>
+  <div class="video-frame" id="videoFrame"></div>
+  <button class="dlg-close" type="button" aria-label="Close video" data-close>&times;</button>
+</dialog>
+
+<noscript>
+  <div class="wrap" style="padding:48px 0">
+    <h1>Julia Avery</h1>
+    <p>Writer and director of dark short films; screenwriter of horror and drama for film and television. Enable JavaScript to see films, clips and script teasers, or visit the <a href="https://www.youtube.com/@juliaascherr">YouTube channel</a>.</p>
+  </div>
+</noscript>
+
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

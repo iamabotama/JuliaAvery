@@ -1,0 +1,537 @@
+{
+ "_readme": "All site content lives in this file. Placeholders are marked with TODO. Edit text here, not in index.html.",
+ "site": {
+  "name": "Julia Avery",
+  "first_name": "Julia",
+  "label": "Writer · Director",
+  "domain": "juliaavery.com",
+  "tagline": "Dark short films and scripts, with a wry twist.",
+  "email_b64": "anVsaWFhdmZzY2hlckBnbWFpbC5jb20=",
+  "turnstile_site_key": "",
+  "footer_note": "© 2026"
+ },
+ "nav": [
+  {
+   "id": "home",
+   "label": "Home"
+  },
+  {
+   "id": "about",
+   "label": "About"
+  },
+  {
+   "id": "films",
+   "label": "Films"
+  },
+  {
+   "id": "clips",
+   "label": "Clips"
+  },
+  {
+   "id": "writing",
+   "label": "Writing"
+  },
+  {
+   "id": "awards",
+   "label": "Awards"
+  },
+  {
+   "id": "contact",
+   "label": "Contact"
+  }
+ ],
+ "hero": {
+  "eyebrow": "Writer · Director",
+  "title_before": "Short films with a dark ",
+  "title_word": "twist",
+  "title_blue_index": 1,
+  "title_drip_index": 2,
+  "title_after": ".",
+  "teaser": "Writer and director of dark short films, and a screenwriter of horror and drama for film and television. Her stories find the fatalism, and the black humor, underneath growing up.",
+  "primary_cta": {
+   "label": "Watch films",
+   "href": "#films"
+  },
+  "secondary_cta": {
+   "label": "About Julia",
+   "href": "#about"
+  }
+ },
+ "about": {
+  "eyebrow": "About",
+  "heading_before": "Folklore, power, ",
+  "heading_blue": "and the burden of femininity.",
+  "bio": [
+   "Julia grew up across Oregon, Barbados, and France, sparking her fascination with the folklore that shapes our understanding of gender, power, and identity. At Yale, she studied Anthropology, deepening her interest in the traditions we inherit and the roles they prescribe. This curiosity first took shape in high school, when she led a campaign to change her school mascot from the gendered “Axemen” to the neutral “Axe.” Drawing on mythology and the subversion of the male gaze, Julia’s writing explores the burden of femininity.",
+   "She is pursuing an M.F.A. in Writing for Screen and Television at the USC School of Cinematic Arts, after a B.A. in Film and Media Studies at Yale. She has worked as a production assistant at Radiance Pictures and on commercials and music videos for Dodge, Hawaiian Tropic, and Biscuit Filmworks; she coordinates the USC First Pitch Program, and has helped program the Yale Student Film Festival."
+  ],
+  "facts": [
+   {
+    "k": "Based in",
+    "v": "Silver Lake, CA"
+   },
+   {
+    "k": "Studying",
+    "v": "USC School of Cinematic Arts, M.F.A."
+   },
+   {
+    "k": "Before",
+    "v": "Yale, B.A. Film & Media Studies"
+   },
+   {
+    "k": "Languages",
+    "v": "English, French, ASL"
+   }
+  ],
+  "image": {
+   "id": "c22",
+   "alt": "A hooded figure in red stands before a wrought-iron fence and a pale gothic building",
+   "position": "50% 30%"
+  },
+  "quote": "Julia’s writing explores the burden of femininity.",
+  "quote_source": "From Julia’s bio",
+  "portrait_todo": true
+ },
+ "films_heading": {
+  "eyebrow": "Selected work",
+  "heading_before": "Films. ",
+  "heading_blue": "Sharp little fables.",
+  "note": "Click a film for stills, credits and the film where it’s online.",
+  "more_tile": {
+   "title": "Screenings & press",
+   "text": "For festival screening links, press stills or the full films, get in touch.",
+   "cta": "Get in touch",
+   "href": "#contact"
+  }
+ },
+ "films": [
+  {
+   "id": "woman-in-red",
+   "title": "Woman In Red",
+   "year": "2022–ongoing",
+   "runtime": null,
+   "genre": "Short · Thriller",
+   "logline": "A young woman sees a mysterious figure in red and worries for the fate of her beloved niece.",
+   "roles": "Writer, Director, Editor, Casting Director",
+   "poster": "c14",
+   "poster_alt": "A figure in a red hood stands in a room washed in red light",
+   "stills": [
+    {
+     "id": "c22",
+     "alt": "A woman in a red hood by a wrought-iron fence"
+    },
+    {
+     "id": "c01",
+     "alt": "A woman with a red bandana sits on a bed, startled"
+    },
+    {
+     "id": "c04",
+     "alt": "A woman with a red bandana hugs a blonde woman, eyes shut"
+    },
+    {
+     "id": "c17",
+     "alt": "A blonde woman grips a red-bandanaed woman by the neck"
+    },
+    {
+     "id": "c08",
+     "alt": "A woman with a red bandana gives a wry look from bed"
+    },
+    {
+     "id": "c13",
+     "alt": "A red-bandanaed woman smiles at a blonde friend"
+    },
+    {
+     "id": "c19",
+     "alt": "A curly-haired girl in a white fleece plays on a bed"
+    },
+    {
+     "id": "c21",
+     "alt": "A woman in a mint blouse looks up by a gothic iron fence"
+    }
+   ],
+   "video": null,
+   "featured": true,
+   "todo": "Tentative still mapping; confirm with Julia. Runtime and genre are placeholders."
+  },
+  {
+   "id": "new-years-eve",
+   "title": "New Year’s Eve",
+   "year": "2022–2023",
+   "runtime": null,
+   "genre": "Short · Drama",
+   "logline": "A young girl gets stuck in an elevator with an elderly deaf woman on New Year’s Eve.",
+   "roles": "Writer, Director, Editor, Casting Director, Producer",
+   "poster": "c06",
+   "poster_alt": "A kettle steams on a dark stovetop beside a glowing clock",
+   "stills": [],
+   "video": {
+    "platform": "youtube",
+    "id": "NFsIwaZRSSs",
+    "title": "New Year’s Eve | A Short Film By Julia Scher"
+   },
+   "featured": false,
+   "todo": "Tentative poster; genre is a placeholder."
+  },
+  {
+   "id": "punching-bag",
+   "title": "Punching Bag",
+   "year": "2022–2023",
+   "runtime": null,
+   "genre": "Short · Drama",
+   "logline": "A young woman boxer struggles with self-image in a therapy session. Told in voice over, and shot on an iPhone.",
+   "roles": "Writer, Director, Voice Actor, Co-Editor, Casting Director",
+   "poster": "c20",
+   "poster_alt": "A woman lies still with a line of blood at her mouth",
+   "stills": [
+    {
+     "id": "c05",
+     "alt": "A woman with slicked-back hair looks up against white tile"
+    },
+    {
+     "id": "c11",
+     "alt": "A woman with slicked-back hair closes her eyes against white tile"
+    }
+   ],
+   "video": {
+    "platform": "youtube",
+    "id": "oTu8e0WAVig",
+    "title": "Punching Bag | A Short Film by Julia Scher"
+   },
+   "featured": false,
+   "todo": "Tentative poster and stills; genre is a placeholder. Her first short."
+  },
+  {
+   "id": "luna",
+   "title": "Luna",
+   "year": "2024",
+   "runtime": null,
+   "genre": "Short · Thriller",
+   "logline": "A drunk young woman in danger has a dark secret.",
+   "roles": "Writer, Director, Editor, Casting Director, Production Designer",
+   "poster": "bw04",
+   "poster_alt": "A woman kneels on the floor of an empty parking garage beside two wine glasses",
+   "stills": [
+    {
+     "id": "bw10",
+     "alt": "A woman with blood on her face and dress stands in a parking garage"
+    },
+    {
+     "id": "bw09",
+     "alt": "A toppled wine glass with red streaks inside"
+    },
+    {
+     "id": "bw08",
+     "alt": "A man with a guitar walks away from a figure lying on the grass"
+    },
+    {
+     "id": "bw07",
+     "alt": "A woman in a red dress stands over a body in a cemetery"
+    },
+    {
+     "id": "bw02",
+     "alt": "A woman in a red dress stands among headstones under a palm tree"
+    },
+    {
+     "id": "bw03",
+     "alt": "A young man lies on the ground beside an overturned wine glass"
+    },
+    {
+     "id": "bw06",
+     "alt": "A stone angel statue watches over the cemetery"
+    }
+   ],
+   "video": {
+    "platform": "youtube",
+    "id": "GtfUHxDnvfo",
+    "title": "Luna | A Short Film by Julia Scher"
+   },
+   "featured": false,
+   "todo": "Tentative mapping to the black-and-white set; confirm with Julia.",
+   "wide": true
+  },
+  {
+   "id": "find-a-penny",
+   "title": "Find A Penny",
+   "year": "2024–ongoing",
+   "runtime": null,
+   "genre": "Short",
+   "logline": "When a young woman finds a penny, her luck seems to change for the better.",
+   "roles": "Writer, Director, Producer, Co-DP, Editor, Casting Director",
+   "poster": null,
+   "poster_alt": null,
+   "stills": [],
+   "video": null,
+   "featured": false,
+   "in_progress": true,
+   "todo": "No stills received; placeholder poster shown. Editing in progress."
+  }
+ ],
+ "crew_heading": {
+  "eyebrow": "Crew credits",
+  "heading": "On other people’s sets."
+ },
+ "crew": [
+  {
+   "title": "The Happiest and Saddest I’ve Ever Been",
+   "kind": "Student film",
+   "roles": "Production Designer, Sound Technician, Casting",
+   "note": "Played at SUNY Cortland’s Blackbird Film Festival.",
+   "link": {
+    "label": "Watch on YouTube",
+    "href": "https://youtu.be/mxAvjYdq080"
+   }
+  },
+  {
+   "title": "Pinocchio Jugs",
+   "kind": "Student senior film, comedy",
+   "roles": "Production Designer, Costumes, Makeup",
+   "note": null,
+   "link": {
+    "label": "Watch on YouTube",
+    "href": "https://www.youtube.com/watch?v=LWhTmVoiNp4"
+   }
+  },
+  {
+   "title": "Are You Guys Mad At Me?",
+   "kind": "Student senior film, comedy sketches",
+   "roles": "Sound Technician",
+   "note": "Vimeo link is password-protected.",
+   "link": {
+    "label": "Watch on Vimeo",
+    "href": "https://vimeo.com/818556515"
+   }
+  },
+  {
+   "title": "Citizen Kane 2",
+   "kind": "Student film, comedy",
+   "roles": "Sound Technician",
+   "note": "Created by the Yale Record.",
+   "link": {
+    "label": "Watch on YouTube",
+    "href": "https://www.youtube.com/watch?v=b4dZdINZ8rY"
+   }
+  }
+ ],
+ "gallery_heading": {
+  "eyebrow": "From the reel",
+  "heading": "Other frames."
+ },
+ "gallery": [
+  {
+   "id": "c02",
+   "alt": "A blonde woman rests on a bed in low evening light"
+  },
+  {
+   "id": "c03",
+   "alt": "A blonde woman laughs while a curly-haired girl reaches toward her"
+  },
+  {
+   "id": "c07",
+   "alt": "A blonde woman laughs on a bed"
+  },
+  {
+   "id": "c09",
+   "alt": "A blonde woman and a friend talk on a sofa"
+  },
+  {
+   "id": "c10",
+   "alt": "A blonde woman crawls across a bed in pink light"
+  },
+  {
+   "id": "c12",
+   "alt": "Two friends laugh together on a couch with a phone"
+  },
+  {
+   "id": "c15",
+   "alt": "A young woman sleeps under red light, hands raised"
+  },
+  {
+   "id": "c16",
+   "alt": "A blonde woman smiles warmly indoors"
+  },
+  {
+   "id": "c18",
+   "alt": "A curly-haired woman with a long braid smirks in a kitchen doorway"
+  },
+  {
+   "id": "c23",
+   "alt": "A blonde woman in a leather jacket pauses at a cafe counter"
+  },
+  {
+   "id": "c24",
+   "alt": "Two women talk by a cafe window"
+  },
+  {
+   "id": "c25",
+   "alt": "A blonde woman stares, close to the camera, in a cafe"
+  },
+  {
+   "id": "c26",
+   "alt": "Friends gather at a cafe counter with a hand-off coffee"
+  },
+  {
+   "id": "c27",
+   "alt": "Two women share a table at a wood-paneled cafe"
+  },
+  {
+   "id": "c28",
+   "alt": "Two women talk over a Cold Brew bottle at a cafe"
+  },
+  {
+   "id": "bw01",
+   "alt": "Hands play an acoustic guitar, black and white"
+  },
+  {
+   "id": "bw05",
+   "alt": "A couple sit on the grass, a wine glass in her hand, a guitar beside them"
+  },
+  {
+   "id": "bw11",
+   "alt": "Close-up of a hand on a guitar fretboard"
+  },
+  {
+   "id": "bw12",
+   "alt": "A couple talk under trees, he holds a wine glass"
+  }
+ ],
+ "clips_heading": {
+  "eyebrow": "Clips",
+  "heading_before": "From the ",
+  "heading_blue": "channel.",
+  "sub": "Short films and student work, on YouTube."
+ },
+ "channel_url": "https://www.youtube.com/@juliaascherr",
+ "channel_label": "Visit channel",
+ "clips": [
+  {
+   "id": "GtfUHxDnvfo",
+   "title": "Luna",
+   "duration": null,
+   "note": "Short film, 2024"
+  },
+  {
+   "id": "NFsIwaZRSSs",
+   "title": "New Year’s Eve",
+   "duration": null,
+   "note": "Short film"
+  },
+  {
+   "id": "oTu8e0WAVig",
+   "title": "Punching Bag",
+   "duration": null,
+   "note": "First short"
+  },
+  {
+   "id": "mxAvjYdq080",
+   "title": "Happiest and Saddest",
+   "duration": null,
+   "note": "Crew: production design, sound"
+  },
+  {
+   "id": "LWhTmVoiNp4",
+   "title": "Pinocchio Jugs",
+   "duration": null,
+   "note": "Crew: production design"
+  },
+  {
+   "id": "b4dZdINZ8rY",
+   "title": "Citizen Kane 2",
+   "duration": null,
+   "note": "Crew: sound"
+  }
+ ],
+ "writing_heading": {
+  "eyebrow": "Writing",
+  "heading_before": "Scripts with ",
+  "heading_blue": "teeth.",
+  "sub": "Feature and TV pilots: dark stories in horror and drama, with sardonic humor underneath."
+ },
+ "scripts": [
+  {
+   "id": "sulfur-springs",
+   "title": "Sulfur Springs",
+   "format": "Feature",
+   "genre": "Horror",
+   "teaser": "Fresh out of prison for attempting to murder her boyfriend, floundering Lenora Stark follows her sister to a remote medical spa, hoping to land a job. Instead, she finds herself at the mercy of a staff of vampires, whose venom promises a taste of eternal beauty to the compelled clients they feed on.",
+   "image": "c11",
+   "image_alt": "A woman with slicked-back hair closes her eyes against white tile",
+   "drip": true
+  },
+  {
+   "id": "sirens-of-haystack-rock",
+   "title": "The Sirens of Haystack Rock",
+   "format": "Hour-long TV",
+   "genre": "Drama",
+   "teaser": "On her eighteenth birthday, Caroline Rice sleepwalks into the freezing Oregon ocean and discovers scales emerging from her skin. As she struggles to comprehend her transformation, her guardian suddenly dies, forcing her to seek refuge with an all-female siren punk band who convince Caroline that sirenhood is the least terrifying part of growing up.",
+   "image": null,
+   "image_alt": null,
+   "quote": "sirenhood is the least terrifying part of growing up",
+   "drip": false
+  },
+  {
+   "id": "society",
+   "title": "Society",
+   "format": "Hour-long TV",
+   "genre": "Drama",
+   "teaser": "When her scandalous stories for Sterling University’s prestigious newspaper are mysteriously altered, student journalist Violet Crane investigates and uncovers the secret society: Snake and Bone. But after witnessing a staged death, she discovers the society’s supernatural smoke and mirrors conceal a centuries-old scheme to protect the university’s culture of sexual violence, drug abuse, and fraud.",
+   "image": "c21",
+   "image_alt": "A gothic iron fence in front of a pale university building",
+   "drip": false
+  }
+ ],
+ "script_cta": {
+  "title": "Want to read one?",
+  "text": "Full scripts are available to agents, producers and festival readers on request.",
+  "label": "Get in touch"
+ },
+ "awards": {
+  "enabled": false,
+  "heading": {
+   "eyebrow": "Awards & recognition",
+   "heading": "Honors."
+  },
+  "items": [
+   {
+    "title": "Best Horror Screenplay",
+    "place": "Inciting Incident Screenplay Competition",
+    "detail": "Third place overall. Script TBC.",
+    "featured": false
+   },
+   {
+    "title": "Best Cinematography",
+    "place": "Yale Ezra Stiles Film Festival",
+    "detail": "Film TBC.",
+    "featured": true
+   },
+   {
+    "title": "Script Finalist",
+    "place": "USC School of Cinematic Arts, Spring 2026",
+    "detail": "Script TBC.",
+    "featured": false
+   },
+   {
+    "title": "Official Selection",
+    "place": "SUNY Cortland Blackbird Film Festival",
+    "detail": "The Happiest and Saddest I’ve Ever Been",
+    "featured": false
+   }
+  ],
+  "partners": []
+ },
+ "contact": {
+  "eyebrow": "Contact",
+  "heading": "Make something dark together.",
+  "text": "For film and TV collaborations, festival programming, or press, get in touch.",
+  "reveal_label": "Reveal email",
+  "verifying_label": "Checking…",
+  "copy_label": "Copy",
+  "copied_label": "Copied"
+ },
+ "socials": [
+  {
+   "id": "youtube",
+   "label": "YouTube",
+   "href": "https://www.youtube.com/@juliaascherr"
+  }
+ ]
+}
