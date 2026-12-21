@@ -38,7 +38,7 @@ Image ids: `c01`–`c28` are the color stills, `bw01`–`bw12` are the black-and
 
 ## Tuning the film effects
 
-The ambient effects (filmstrip, dust, projector beam, flicker, blank leader) are configured per section in `assets/js/config.js`.
+The ambient effects are configured per section in `assets/js/config.js`: drifting dust on the hero, films and About; the sliding film strip (with its knife and girl frames) behind the About section; the soft flicker on Writing; and the blank-leader grain on Contact. A projector-beam effect is also in the library if you want it back.
 
 To tune them by eye, open **`/lab/`** on the deployed site (for example `https://juliaavery.com/lab/`):
 

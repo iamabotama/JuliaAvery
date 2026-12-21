@@ -13,11 +13,10 @@
  */
 window.SITE_FX = {
   hero: {
-    filmstrip: { intensity: 0.35, brightness: 0.45, opacity: 0.3, speed: 0.8, rows: 1, angle: -7, size: 0.22, pxPerSec: 36, parallax: 0.3 },
     dust: { intensity: 0.4, brightness: 0.5, opacity: 0.8, speed: 1 }
   },
-  'about-beam': {
-    beam: { intensity: 0.45, brightness: 0.55, spread: 0.4, origin: [1.02, -0.05], target: [0.72, 0.45], follow: true },
+  about: {
+    filmstrip: { intensity: 0.65, brightness: 0.85, opacity: 0.62, speed: 1, rows: 1, angle: -6, size: 0.34, pxPerSec: 70, parallax: 0.4 },
     dust: { intensity: 0.25, brightness: 0.45, opacity: 0.7, speed: 1 }
   },
   films: {

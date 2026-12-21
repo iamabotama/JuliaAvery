@@ -258,26 +258,25 @@ html.motion-off .rv { opacity: 1; transform: none; transition: none; }
   background: var(--bg-0);
 }
 .hero-bg { position: absolute; inset: -6% 0; z-index: 0; will-change: transform; }
-.hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; filter: grayscale(1) brightness(.42) contrast(1.08); transform: scale(1.05); }
+.hero-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; filter: grayscale(1) brightness(.6) contrast(1.12); transform: scale(1.05); }
 .hero-depth {
   position: absolute; inset: 0; background-repeat: no-repeat; background-position: 78% 45%; background-size: min(52%, 760px) auto;
-  opacity: .16; mix-blend-mode: screen; filter: blur(.5px) contrast(1.1); will-change: transform;
+  opacity: .11; mix-blend-mode: screen; filter: blur(.5px) contrast(1.1); will-change: transform;
 }
 .fog { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; }
-.fog-a { width: 70vw; height: 46vh; left: -18vw; top: 8%; background: radial-gradient(closest-side, rgba(110, 140, 200, .22), transparent 72%); animation: fog-a 46s ease-in-out infinite alternate; }
-.fog-b { width: 58vw; height: 40vh; right: -14vw; top: 26%; background: radial-gradient(closest-side, rgba(150, 170, 220, .16), transparent 72%); animation: fog-b 38s ease-in-out infinite alternate; }
-.fog-c { width: 90vw; height: 34vh; left: 10vw; bottom: -8%; background: radial-gradient(closest-side, rgba(90, 115, 175, .2), transparent 72%); animation: fog-a 52s ease-in-out infinite alternate-reverse; }
+.fog-a { width: 70vw; height: 46vh; left: -18vw; top: 8%; background: radial-gradient(closest-side, rgba(110, 140, 200, .12), transparent 72%); animation: fog-a 46s ease-in-out infinite alternate; }
+.fog-b { width: 58vw; height: 40vh; right: -14vw; top: 26%; background: radial-gradient(closest-side, rgba(150, 170, 220, .09), transparent 72%); animation: fog-b 38s ease-in-out infinite alternate; }
+.fog-c { width: 90vw; height: 34vh; left: 10vw; bottom: -8%; background: radial-gradient(closest-side, rgba(90, 115, 175, .1), transparent 72%); animation: fog-a 52s ease-in-out infinite alternate-reverse; }
 @keyframes fog-a { from { transform: translate3d(-4%, 0, 0) scale(1); } to { transform: translate3d(6%, -4%, 0) scale(1.15); } }
 @keyframes fog-b { from { transform: translate3d(4%, 2%, 0) scale(1.1); } to { transform: translate3d(-6%, -3%, 0) scale(.95); } }
 .hero-vignette {
   position: absolute; inset: 0;
   background:
-    radial-gradient(130% 90% at 50% 38%, transparent 38%, rgba(10, 10, 12, .78) 100%),
-    linear-gradient(180deg, rgba(10, 10, 12, .62) 0%, transparent 24%, transparent 52%, rgba(10, 10, 12, .94) 100%);
+    radial-gradient(130% 90% at 50% 38%, transparent 40%, rgba(10, 10, 12, .6) 100%),
+    linear-gradient(180deg, rgba(10, 10, 12, .45) 0%, transparent 22%, transparent 55%, rgba(10, 10, 12, .8) 100%);
 }
-.hero-fx, .about-beam, .writing-fx { position: absolute; inset: 0; pointer-events: none; }
+.hero-fx, .writing-fx { position: absolute; inset: 0; pointer-events: none; }
 .hero-fx { z-index: 1; }
-.about-beam { z-index: 2; }
 .writing-fx { z-index: 3; }
 
 .hero-inner { position: relative; z-index: 2; will-change: transform, opacity; }
@@ -310,6 +309,8 @@ section > .wrap { position: relative; z-index: 1; }
 /* ---------- about ---------- */
 .about { background: linear-gradient(180deg, var(--bg-0), var(--bg-1) 60%, var(--bg-0)); }
 .about-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(40px, 6vw, 100px); align-items: start; }
+.about-text { position: relative; }
+.about-text::before { content: ""; position: absolute; inset: -36px -96px -40px -56px; z-index: -1; background: radial-gradient(85% 80% at 28% 42%, rgba(10, 10, 12, .88) 0%, rgba(10, 10, 12, .62) 58%, rgba(10, 10, 12, 0) 100%); }
 .about-bio { margin-top: 30px; max-width: 62ch; }
 .about-bio p { color: var(--ink-2); margin-bottom: 18px; }
 .about-bio p:first-child { color: #C9C7C3; font-size: 18.5px; }
@@ -616,7 +617,5 @@ section > .wrap { position: relative; z-index: 1; }
 html.motion-off .fog, html.motion-off .scroll-cue span { animation: none; }
 
 /* beam must sit above the about content (film-fx lifts direct children to z-index 1) */
-#about > .about-beam { z-index: 2; }
-
 .dlg:focus { outline: none; }
 .d-offline { aspect-ratio: 16 / 7; }
