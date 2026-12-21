@@ -503,6 +503,8 @@
     for (const key in cfg) {
       const host = hostFor(key); if (!host) continue;
       const effs = cfg[key];
+      // Phones: animate every 3rd film-strip frame (desktop keeps the config value, 1 in 5 by default).
+      if (effs.filmstrip && matchMedia('(max-width: 720px)').matches) effs.filmstrip = Object.assign({}, effs.filmstrip, { every: 3 });
       host.setAttribute('data-film-fx', Object.keys(effs).join(' '));
       for (const [name, opts] of Object.entries(effs)) for (const [o, v] of Object.entries(opts)) {
         host.setAttribute(`data-fx-${name}-${kebab(o)}`, Array.isArray(v) ? JSON.stringify(v) : fmtNum(v));
