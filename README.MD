@@ -32,6 +32,8 @@ Everything is in `data/site.json`. Edit the text there; `index.html` doesn't nee
 | Change the hero headline | `hero.title_before` / `title_word` / `title_after`; the blue letter is `title_blue_index` and the drip falls from `title_drip_index` (a character position in `title_word`) |
 | Add or reorder films | `films` array. `featured: true` gives the crimson title |
 | Add a script teaser | `scripts` array. `drip: true` puts the blood drip on the title (only one should have it) |
+| Show the hero headline ("Little Tragedies") | `hero.show_title`: `true` |
+| Show the Writing section | `writing_heading.enabled`: `true` (brings back the nav tab too) |
 | Show the Awards section | `awards.enabled`: `true` (fills in the nav tab too) |
 | Add socials | `socials` array (`youtube`, `instagram`, `vimeo`, `imdb` icons exist) |
 | Swap a still | change the image id (e.g. `"c14"`) in `films[].poster` / `gallery` / `scripts[].image` |

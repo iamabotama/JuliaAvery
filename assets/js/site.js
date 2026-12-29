@@ -69,6 +69,7 @@
     const tabs = $('#tabs'), mt = $('#mobileTabs');
     D.nav.forEach(item => {
       if (item.id === 'awards' && !D.awards.enabled) return;
+      if (item.id === 'writing' && !D.writing_heading.enabled) return;
       const a = el('a', { href: '#' + item.id, text: item.label, 'data-sec': item.id });
       tabs.append(a);
       mt.append(el('a', { href: '#' + item.id, text: item.label, 'data-sec': item.id }));
@@ -182,14 +183,18 @@
       }
       return [text];
     };
+    t.className = h.show_title ? 'hero-title' : 'sr-only';
     t.textContent = '';
-    t.append(document.createTextNode(h.title_before));
-    if (di != null && di >= 0 && di < w.length) {
-      t.append(el('span', {}, ...seg(w.slice(0, di), 0), el('span', { class: 'drip-host' }, w[di], el('span', { class: 'drip', 'aria-hidden': 'true' })), ...seg(w.slice(di + 1), di + 1)));
-      t.append(document.createTextNode(h.title_after));
-    } else {
-      t.append(el('span', {}, ...seg(w, 0)));
-      t.append(el('span', { class: 'drip-host' }, h.title_after, el('span', { class: 'drip', 'aria-hidden': 'true' })));
+    if (!h.show_title) t.textContent = D.site.name;
+    else {
+      t.append(document.createTextNode(h.title_before));
+      if (di != null && di >= 0 && di < w.length) {
+        t.append(el('span', {}, ...seg(w.slice(0, di), 0), el('span', { class: 'drip-host' }, w[di], el('span', { class: 'drip', 'aria-hidden': 'true' })), ...seg(w.slice(di + 1), di + 1)));
+        t.append(document.createTextNode(h.title_after));
+      } else {
+        t.append(el('span', {}, ...seg(w, 0)));
+        t.append(el('span', { class: 'drip-host' }, h.title_after, el('span', { class: 'drip', 'aria-hidden': 'true' })));
+      }
     }
     const p = $('.hero-ctas .btn'); p.textContent = h.primary_cta.label; p.href = h.primary_cta.href;
     const s = $('.hero-ctas .link-red'); s.textContent = h.secondary_cta.label; s.href = h.secondary_cta.href;
@@ -389,7 +394,9 @@
   }
 
   function renderScripts() {
-    const wh = D.writing_heading;
+    const wh = D.writing_heading, sec = $('#writing');
+    if (!wh.enabled) { sec.remove(); return; }
+    sec.hidden = false;
     setHead('#writingHeading', wh.heading_before, wh.heading_blue);
     const grid = $('#scriptGrid'); grid.textContent = '';
     D.scripts.forEach(s => {
