@@ -414,7 +414,10 @@
    "kind": "Directed by Nicole Viloria",
    "roles": "Director of Photography",
    "note": "Won Best Cinematography at the Ezra Stiles Film Festival.",
-   "link": null
+   "link": {
+    "label": "View film page",
+    "href": "https://www.nicoleviloriacastro.com/paper-dreams"
+   }
   }
  ],
  "pro_heading": {
