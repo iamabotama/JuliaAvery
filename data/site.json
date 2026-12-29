@@ -109,7 +109,7 @@
    "id": "woman-in-red",
    "title": "Woman In Red",
    "year": "2026",
-   "runtime": null,
+   "runtime": 8,
    "genre": "Short · Thriller",
    "logline": "A young woman sees a mysterious figure in red and worries for the fate of her beloved niece.",
    "roles": "Writer, Director, Editor, Casting Director",
@@ -149,96 +149,191 @@
      "alt": "A woman in a mint blouse looks up by a gothic iron fence"
     }
    ],
-   "video": null,
+   "video": {
+    "platform": "youtube",
+    "id": "0JTuD2lJBZI",
+    "title": "Woman In Red | A Short Film By Julia Scher"
+   },
    "featured": true,
-   "todo": "Tentative still mapping; confirm with Julia. Runtime and genre are placeholders."
+   "todo": "Tentative still mapping; confirm with Julia. Genre is a placeholder."
   },
   {
    "id": "new-years-eve",
    "title": "New Year’s Eve",
    "year": "2025",
-   "runtime": null,
+   "runtime": 6,
    "genre": "Short · Drama",
    "logline": "A young girl gets stuck in an elevator with an elderly deaf woman on New Year’s Eve.",
    "roles": "Writer, Director, Editor, Casting Director, Producer",
    "poster": "nye01",
    "poster_alt": "An elderly woman and a young girl smile at each other in a dim elevator",
-   "stills": [],
+   "stills": [
+    {
+     "id": "nye02",
+     "alt": "An elderly woman raises a hand to her glasses"
+    }
+   ],
    "video": {
     "platform": "youtube",
     "id": "NFsIwaZRSSs",
     "title": "New Year’s Eve | A Short Film By Julia Scher"
    },
    "featured": false,
-   "todo": "Poster is the YouTube thumbnail; swap for a full-size still. Genre is a placeholder."
+   "todo": "Genre is a placeholder."
   },
   {
    "id": "punching-bag",
    "title": "Punching Bag",
    "year": "2023",
-   "runtime": null,
+   "runtime": 5,
    "genre": "Short · Drama",
    "logline": "A young woman boxer struggles with self-image in a therapy session. Told in voice over, and shot on an iPhone.",
    "roles": "Writer, Director, Voice Actor, Co-Editor, Casting Director",
    "poster": "pb01",
-   "poster_alt": "A young woman looks out over the water at dusk, with the title Punching Bag",
-   "stills": [],
+   "poster_alt": "A young woman in boxing gloves hits a punching bag in a home gym",
+   "stills": [
+    {
+     "id": "pb02",
+     "alt": "A young woman looks at her reflection"
+    },
+    {
+     "id": "pb03",
+     "alt": "A young woman with braided hair, in profile"
+    }
+   ],
    "video": {
     "platform": "youtube",
     "id": "oTu8e0WAVig",
     "title": "Punching Bag | A Short Film by Julia Scher"
    },
    "featured": false,
-   "todo": "Stand-in from the YouTube thumbnail. Julia is sending a still of Lena with the punching bag."
+   "todo": "Poster is a frame from YouTube; Julia may send a still. Genre is a placeholder."
   },
   {
    "id": "luna",
    "title": "Luna",
    "year": "2024",
-   "runtime": null,
+   "runtime": 6,
    "genre": "Short · Thriller",
    "logline": "A drunk young woman in danger has a dark secret.",
    "roles": "Writer, Director, Editor, Casting Director, Production Designer",
    "poster": "luna01",
    "poster_alt": "A red-haired woman ties a silk robe beside a wall of photos",
-   "stills": [],
+   "stills": [
+    {
+     "id": "luna02",
+     "alt": "A young woman and a man talk outside a bar at night"
+    },
+    {
+     "id": "luna03",
+     "alt": "A red-haired woman looks up on a dark street"
+    }
+   ],
    "video": {
     "platform": "youtube",
     "id": "GtfUHxDnvfo",
     "title": "Luna | A Short Film by Julia Scher"
    },
    "featured": false,
-   "todo": "Stand-in from the YouTube thumbnail. Julia is sending the correct still."
+   "todo": "Poster is the YouTube thumbnail; Julia is sending the still she wants. Genre is a placeholder."
   },
   {
    "id": "fate-comes-knocking",
    "title": "Fate Comes Knocking",
-   "year": null,
-   "runtime": null,
+   "year": "2026",
+   "runtime": 5,
    "genre": "Music video",
-   "logline": null,
-   "roles": null,
-   "poster": null,
-   "poster_alt": null,
-   "stills": [],
-   "video": null,
-   "featured": false,
-   "todo": "Needs video link, still, year, artist and credits from Julia."
+   "logline": "Official music video for Lena West.",
+   "roles": "Writer, Director, Co-Editor",
+   "poster": "fck01",
+   "poster_alt": "A dark-haired woman looks off camera under trees, black and white",
+   "stills": [
+    {
+     "id": "fck02",
+     "alt": "A woman with blood on her face walks through a parking garage"
+    },
+    {
+     "id": "bw10",
+     "alt": "A woman with blood on her face and dress stands in a parking garage"
+    },
+    {
+     "id": "bw07",
+     "alt": "A woman in a red dress stands over a body in a cemetery"
+    },
+    {
+     "id": "bw02",
+     "alt": "A woman in a red dress stands among headstones under a palm tree"
+    },
+    {
+     "id": "bw04",
+     "alt": "A woman kneels on the floor of an empty parking garage beside two wine glasses"
+    },
+    {
+     "id": "bw09",
+     "alt": "A toppled wine glass with red streaks inside"
+    },
+    {
+     "id": "bw03",
+     "alt": "A young man lies on the ground beside an overturned wine glass"
+    },
+    {
+     "id": "bw08",
+     "alt": "A man with a guitar walks away from a figure lying on the grass"
+    },
+    {
+     "id": "bw05",
+     "alt": "A couple sit on the grass, a wine glass in her hand, a guitar beside them"
+    },
+    {
+     "id": "bw12",
+     "alt": "A couple talk under trees, he holds a wine glass"
+    },
+    {
+     "id": "bw01",
+     "alt": "Hands play an acoustic guitar, black and white"
+    },
+    {
+     "id": "bw11",
+     "alt": "Close-up of a hand on a guitar fretboard"
+    },
+    {
+     "id": "bw06",
+     "alt": "A stone angel statue watches over the cemetery"
+    }
+   ],
+   "video": {
+    "platform": "youtube",
+    "id": "UAfvK19Q8Fs",
+    "title": "Lena West - Fate Comes Knocking (Official Music Video)"
+   },
+   "featured": false
   },
   {
    "id": "if-it-kills-me",
    "title": "If It Kills Me",
-   "year": null,
-   "runtime": null,
+   "year": "2026",
+   "runtime": 5,
    "genre": "Music video",
-   "logline": null,
-   "roles": null,
-   "poster": null,
-   "poster_alt": null,
-   "stills": [],
-   "video": null,
-   "featured": false,
-   "todo": "Needs video link, still, year, artist and credits from Julia."
+   "logline": "A song about the thrill, passion, power, and pain behind toxic relationships. Inspired by David Lynch’s Mulholland Drive.",
+   "roles": "Writer, Director, Editor, Producer, Director of Photography",
+   "poster": "iikm01",
+   "poster_alt": "A dark-haired woman sings in blue smoke",
+   "stills": [
+    {
+     "id": "iikm02",
+     "alt": "A woman lit red in front of flowers"
+    },
+    {
+     "id": "iikm03",
+     "alt": "A woman in violet light looks into the camera"
+    }
+   ],
+   "video": {
+    "platform": "youtube",
+    "id": "YHuQjJE3e98",
+    "title": "‘if it kills me’ official music video | Directed by Julia Scher"
+   },
+   "featured": false
   }
  ],
  "crew_heading": {
@@ -421,22 +516,6 @@
    "alt": "Two women talk over a Cold Brew bottle at a cafe"
   },
   {
-   "id": "bw01",
-   "alt": "Hands play an acoustic guitar, black and white"
-  },
-  {
-   "id": "bw05",
-   "alt": "A couple sit on the grass, a wine glass in her hand, a guitar beside them"
-  },
-  {
-   "id": "bw11",
-   "alt": "Close-up of a hand on a guitar fretboard"
-  },
-  {
-   "id": "bw12",
-   "alt": "A couple talk under trees, he holds a wine glass"
-  },
-  {
    "id": "c05",
    "alt": "A woman with slicked-back hair looks up against white tile"
   },
@@ -451,49 +530,35 @@
   {
    "id": "c20",
    "alt": "A woman lies still with a line of blood at her mouth"
-  },
-  {
-   "id": "bw04",
-   "alt": "A woman kneels on the floor of an empty parking garage beside two wine glasses"
-  },
-  {
-   "id": "bw10",
-   "alt": "A woman with blood on her face and dress stands in a parking garage"
-  },
-  {
-   "id": "bw09",
-   "alt": "A toppled wine glass with red streaks inside"
-  },
-  {
-   "id": "bw08",
-   "alt": "A man with a guitar walks away from a figure lying on the grass"
-  },
-  {
-   "id": "bw07",
-   "alt": "A woman in a red dress stands over a body in a cemetery"
-  },
-  {
-   "id": "bw02",
-   "alt": "A woman in a red dress stands among headstones under a palm tree"
-  },
-  {
-   "id": "bw03",
-   "alt": "A young man lies on the ground beside an overturned wine glass"
-  },
-  {
-   "id": "bw06",
-   "alt": "A stone angel statue watches over the cemetery"
   }
  ],
  "clips_heading": {
   "eyebrow": "Clips",
   "heading_before": "From the ",
   "heading_blue": "channel.",
-  "sub": "Short films and student work, on YouTube."
+  "sub": "Short films, music videos and student work, on YouTube."
  },
  "channel_url": "https://www.youtube.com/@juliaascherr",
  "channel_label": "Visit channel",
  "clips": [
+  {
+   "id": "YHuQjJE3e98",
+   "title": "If It Kills Me",
+   "duration": null,
+   "note": "Music video, 2026"
+  },
+  {
+   "id": "0JTuD2lJBZI",
+   "title": "Woman In Red",
+   "duration": null,
+   "note": "Short film, 2026"
+  },
+  {
+   "id": "UAfvK19Q8Fs",
+   "title": "Fate Comes Knocking",
+   "duration": null,
+   "note": "Music video, 2026"
+  },
   {
    "id": "GtfUHxDnvfo",
    "title": "Luna",

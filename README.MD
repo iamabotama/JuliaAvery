@@ -36,7 +36,7 @@ Everything is in `data/site.json`. Edit the text there; `index.html` doesn't nee
 | Add socials | `socials` array (`youtube`, `instagram`, `vimeo`, `imdb` icons exist) |
 | Swap a still | change the image id (e.g. `"c14"`) in `films[].poster` / `gallery` / `scripts[].image` |
 
-Image ids: `c01`–`c28` are the color stills, `bw01`–`bw12` are the black-and-white stills. To add new images, drop the files into one source folder (Julia's originals live in `/home/ubuntu/juliaavery/img`), run `IMG_SRC=/path/to/folder python3 tools/process-images.py` (the script writes into `assets/img/`), then add an entry to the gallery or a film.
+Image ids: `c01`–`c28` are the color stills, `bw01`–`bw12` are the black-and-white stills (Fate Comes Knocking), and `nye`, `pb`, `luna`, `fck`, `iikm` are frames from YouTube. To add new images, drop the files into one source folder (Julia's originals live in `/home/ubuntu/juliaavery/img`), run `IMG_SRC=/path/to/folder python3 tools/process-images.py` (the script writes into `assets/img/`), then add an entry to the gallery or a film.
 
 ## Tuning the film effects
 
@@ -66,8 +66,8 @@ Fonts are three self-hosted variable files (SIL Open Font License): Inter for bo
 
 1. **Name.** Site uses "Julia Avery" (from the domain). Her materials use Julia Scher. Change `site.name` if needed.
 2. **Portrait.** The About image is Julia's Polaroid-style photo (still tagged as a placeholder). When a professional portrait arrives, swap it in and set `portrait_todo: false` to hide the tag.
-3. **Film images.** New Year's Eve, Punching Bag and Luna use their small YouTube thumbnails as stand-ins; the two music videos show a "Still coming" card. Runtimes and genres are placeholders.
-4. **Music videos.** "Fate Comes Knocking" and "If It Kills Me" need a video link, year, artist and credits.
+3. **Film images.** The New Year's Eve, Punching Bag, Luna and music video images are frames from Julia's YouTube channel (1280px). Swap in full-size stills when she sends them. Genres are placeholders.
+4. **Color stills.** `c01`–`c28` are only 640px wide; re-export them larger from the originals.
 5. **Clip durations** are not shown (YouTube blocked automated metadata). Fill `clips[].duration`, e.g. `"12:04"`.
 6. **Awards** are hidden (`awards.enabled: false`). The items need the script or film each award belongs to.
 7. **Pull quotes** come from Julia's own bio and script summaries; more are welcome.

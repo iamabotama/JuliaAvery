@@ -20,7 +20,8 @@
     for (const k of kids) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k));
     return n;
   }
-  const img2x = new Set(['p01', 'bw01', 'bw02', 'bw03', 'bw04', 'bw06', 'bw07', 'bw08', 'bw09', 'bw10', 'bw11', 'bw12']);
+  const img2x = new Set(['p01', 'bw01', 'bw02', 'bw03', 'bw04', 'bw06', 'bw07', 'bw08', 'bw09', 'bw10', 'bw11', 'bw12',
+    'nye01', 'nye02', 'pb01', 'pb02', 'pb03', 'luna01', 'luna02', 'luna03', 'fck01', 'fck02', 'iikm01', 'iikm02', 'iikm03']);
   function stillUrl(id, w = 640) { return `assets/img/stills/${id}-${w}.webp`; }
   function stillSrcset(id) { return img2x.has(id) ? `${stillUrl(id, 640)} 640w, ${stillUrl(id, 1280)} 1280w` : `${stillUrl(id, 640)} 640w`; }
   function stillImg(id, alt, cls, loading = 'lazy') {
@@ -214,7 +215,7 @@
     const parts = [];
     if (f.year) parts.push(f.year);
     if (f.runtime) parts.push(`${f.runtime} min`);
-    else if (f.genre !== 'Music video') parts.push(el('span', { class: 'tbc', text: 'Runtime TBC' }));
+    else parts.push(el('span', { class: 'tbc', text: 'Runtime TBC' }));
     if (f.genre) parts.push(f.genre);
     const meta = el('div', { class: 'f-meta' });
     parts.forEach((p, i) => { if (i) meta.append(el('i')); meta.append(p); });
@@ -267,8 +268,6 @@
       b.addEventListener('click', () => { dlg.close(); openVideo(f.video.id, f.title); });
       w.append(b);
       right.append(el('div', { class: 'd-label', text: 'Watch' }), w);
-    } else if (f.genre === 'Music video') {
-      right.append(el('div', { class: 'd-label', text: 'Watch' }), el('div', { class: 'd-offline', text: 'Video link coming soon.' }));
     } else {
       right.append(el('div', { class: 'd-label', text: 'Screening' }), el('div', { class: 'd-offline', text: 'Not online yet. Screenings and the full film are available on request.' }));
     }
