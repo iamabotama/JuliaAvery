@@ -47,7 +47,7 @@
   "title_blue_index": 0,
   "title_drip_index": 8,
   "title_after": ".",
-  "teaser": "Short films by Julia Avery, with a noir slant.",
+  "teaser": "Short films and music videos by Julia Avery.",
   "primary_cta": {
    "label": "Watch films",
    "href": "#films"
@@ -59,16 +59,16 @@
  },
  "about": {
   "eyebrow": "About",
-  "heading_before": "Folklore, power, ",
-  "heading_blue": "and the burden of femininity.",
+  "heading_before": "Female rage, folklore, ",
+  "heading_blue": "and the burden of gender normativity.",
   "bio": [
-   "Julia grew up across Oregon, Barbados, and France, sparking her fascination with the folklore that shapes our understanding of gender, power, and identity. At Yale, she studied Anthropology, deepening her interest in the traditions we inherit and the roles they prescribe. This curiosity first took shape in high school, when she led a campaign to change her school mascot from the gendered “Axemen” to the neutral “Axe.” Drawing on mythology and the subversion of the male gaze, Julia’s writing explores the burden of femininity.",
+   "Julia grew up across Oregon, Barbados, and France, sparking her fascination with the folklore that shapes our understanding of gender, power, and identity. At Yale, she studied Anthropology, deepening her interest in the traditions we inherit and the roles they prescribe. This curiosity first took shape in high school, when she led a campaign to change her school mascot from the gendered “Axemen” to the neutral “Axe.” Drawing on mythology and the subversion of the male gaze, Julia’s writing explores the burden of gender normativity.",
    "She is pursuing an M.F.A. in Writing for Screen and Television at the USC School of Cinematic Arts, after a B.A. in Film and Media Studies at Yale. She has worked as a production assistant at Radiance Pictures and on commercials and music videos for Dodge, Hawaiian Tropic, and Biscuit Filmworks; she coordinates the USC First Pitch Program, and has helped program the Yale Student Film Festival."
   ],
   "facts": [
    {
     "k": "Based in",
-    "v": "Silver Lake, CA"
+    "v": "Los Angeles, CA"
    },
    {
     "k": "Studying",
@@ -88,14 +88,14 @@
    "alt": "Julia Avery in a Polaroid-style photo, wearing glasses",
    "position": "50% 25%"
   },
-  "quote": "Julia’s writing explores the burden of femininity.",
+  "quote": "Julia’s writing explores the burden of gender normativity.",
   "quote_source": "From Julia’s bio",
   "portrait_todo": true
  },
  "films_heading": {
   "eyebrow": "Selected work",
-  "heading_before": "Films. ",
-  "heading_blue": "Sharp little fables.",
+  "heading_before": "Short stories ",
+  "heading_blue": "with a dark twist.",
   "note": "Click a film for stills, credits and the film where it’s online.",
   "more_tile": {
    "title": "Screenings & press",
@@ -108,7 +108,7 @@
   {
    "id": "woman-in-red",
    "title": "Woman In Red",
-   "year": "2022–ongoing",
+   "year": "2026",
    "runtime": null,
    "genre": "Short · Thriller",
    "logline": "A young woman sees a mysterious figure in red and worries for the fate of her beloved niece.",
@@ -156,13 +156,13 @@
   {
    "id": "new-years-eve",
    "title": "New Year’s Eve",
-   "year": "2022–2023",
+   "year": "2025",
    "runtime": null,
    "genre": "Short · Drama",
    "logline": "A young girl gets stuck in an elevator with an elderly deaf woman on New Year’s Eve.",
    "roles": "Writer, Director, Editor, Casting Director, Producer",
-   "poster": "c06",
-   "poster_alt": "A kettle steams on a dark stovetop beside a glowing clock",
+   "poster": "nye01",
+   "poster_alt": "An elderly woman and a young girl smile at each other in a dim elevator",
    "stills": [],
    "video": {
     "platform": "youtube",
@@ -170,35 +170,26 @@
     "title": "New Year’s Eve | A Short Film By Julia Scher"
    },
    "featured": false,
-   "todo": "Tentative poster; genre is a placeholder."
+   "todo": "Poster is the YouTube thumbnail; swap for a full-size still. Genre is a placeholder."
   },
   {
    "id": "punching-bag",
    "title": "Punching Bag",
-   "year": "2022–2023",
+   "year": "2023",
    "runtime": null,
    "genre": "Short · Drama",
    "logline": "A young woman boxer struggles with self-image in a therapy session. Told in voice over, and shot on an iPhone.",
    "roles": "Writer, Director, Voice Actor, Co-Editor, Casting Director",
-   "poster": "c20",
-   "poster_alt": "A woman lies still with a line of blood at her mouth",
-   "stills": [
-    {
-     "id": "c05",
-     "alt": "A woman with slicked-back hair looks up against white tile"
-    },
-    {
-     "id": "c11",
-     "alt": "A woman with slicked-back hair closes her eyes against white tile"
-    }
-   ],
+   "poster": "pb01",
+   "poster_alt": "A young woman looks out over the water at dusk, with the title Punching Bag",
+   "stills": [],
    "video": {
     "platform": "youtube",
     "id": "oTu8e0WAVig",
     "title": "Punching Bag | A Short Film by Julia Scher"
    },
    "featured": false,
-   "todo": "Tentative poster and stills; genre is a placeholder. Her first short."
+   "todo": "Stand-in from the YouTube thumbnail. Julia is sending a still of Lena with the punching bag."
   },
   {
    "id": "luna",
@@ -208,62 +199,46 @@
    "genre": "Short · Thriller",
    "logline": "A drunk young woman in danger has a dark secret.",
    "roles": "Writer, Director, Editor, Casting Director, Production Designer",
-   "poster": "bw04",
-   "poster_alt": "A woman kneels on the floor of an empty parking garage beside two wine glasses",
-   "stills": [
-    {
-     "id": "bw10",
-     "alt": "A woman with blood on her face and dress stands in a parking garage"
-    },
-    {
-     "id": "bw09",
-     "alt": "A toppled wine glass with red streaks inside"
-    },
-    {
-     "id": "bw08",
-     "alt": "A man with a guitar walks away from a figure lying on the grass"
-    },
-    {
-     "id": "bw07",
-     "alt": "A woman in a red dress stands over a body in a cemetery"
-    },
-    {
-     "id": "bw02",
-     "alt": "A woman in a red dress stands among headstones under a palm tree"
-    },
-    {
-     "id": "bw03",
-     "alt": "A young man lies on the ground beside an overturned wine glass"
-    },
-    {
-     "id": "bw06",
-     "alt": "A stone angel statue watches over the cemetery"
-    }
-   ],
+   "poster": "luna01",
+   "poster_alt": "A red-haired woman ties a silk robe beside a wall of photos",
+   "stills": [],
    "video": {
     "platform": "youtube",
     "id": "GtfUHxDnvfo",
     "title": "Luna | A Short Film by Julia Scher"
    },
    "featured": false,
-   "todo": "Tentative mapping to the black-and-white set; confirm with Julia.",
-   "wide": true
+   "todo": "Stand-in from the YouTube thumbnail. Julia is sending the correct still."
   },
   {
-   "id": "find-a-penny",
-   "title": "Find A Penny",
-   "year": "2024–ongoing",
+   "id": "fate-comes-knocking",
+   "title": "Fate Comes Knocking",
+   "year": null,
    "runtime": null,
-   "genre": "Short",
-   "logline": "When a young woman finds a penny, her luck seems to change for the better.",
-   "roles": "Writer, Director, Producer, Co-DP, Editor, Casting Director",
+   "genre": "Music video",
+   "logline": null,
+   "roles": null,
    "poster": null,
    "poster_alt": null,
    "stills": [],
    "video": null,
    "featured": false,
-   "in_progress": true,
-   "todo": "No stills received; placeholder poster shown. Editing in progress."
+   "todo": "Needs video link, still, year, artist and credits from Julia."
+  },
+  {
+   "id": "if-it-kills-me",
+   "title": "If It Kills Me",
+   "year": null,
+   "runtime": null,
+   "genre": "Music video",
+   "logline": null,
+   "roles": null,
+   "poster": null,
+   "poster_alt": null,
+   "stills": [],
+   "video": null,
+   "featured": false,
+   "todo": "Needs video link, still, year, artist and credits from Julia."
   }
  ],
  "crew_heading": {
@@ -310,6 +285,74 @@
     "label": "Watch on YouTube",
     "href": "https://www.youtube.com/watch?v=b4dZdINZ8rY"
    }
+  },
+  {
+   "title": "Barely Recognizable",
+   "kind": "Directed by Lucy Wilkins",
+   "roles": "Production Assistant",
+   "note": null,
+   "link": null
+  },
+  {
+   "title": "Live Crickets",
+   "kind": "Directed by Lucy Wilkins",
+   "roles": "Production Assistant",
+   "note": null,
+   "link": null
+  },
+  {
+   "title": "Crack Alley",
+   "kind": "Directed by Zachary Cherney",
+   "roles": "Actress",
+   "note": null,
+   "link": null
+  },
+  {
+   "title": "The Sealing",
+   "kind": "Directed by Sofia Guadarrama",
+   "roles": "Actress",
+   "note": null,
+   "link": null
+  },
+  {
+   "title": "Paper Dreams",
+   "kind": "Directed by Nicole Viloria",
+   "roles": "Director of Photography",
+   "note": "Won Best Cinematography at the Ezra Stiles Film Festival.",
+   "link": null
+  }
+ ],
+ "pro_heading": {
+  "heading": "Professional sets."
+ },
+ "pro": [
+  {
+   "title": "Dodge",
+   "kind": "Commercial · Directed by Christian Weber",
+   "roles": "Production Assistant",
+   "note": null,
+   "link": null
+  },
+  {
+   "title": "Hawaiian Tropic",
+   "kind": "Commercial · Biscuit Filmworks · Directed by Aerin Moreno",
+   "roles": "Production Assistant",
+   "note": null,
+   "link": null
+  },
+  {
+   "title": "Tyla, “Is It Love”",
+   "kind": "Music video · Radiance Pictures · Directed by Aerin Moreno",
+   "roles": "Production Assistant",
+   "note": null,
+   "link": null
+  },
+  {
+   "title": "Tyla, “That Girl”",
+   "kind": "Music video · Radiance Pictures · Directed by Aerin Moreno",
+   "roles": "Production Assistant",
+   "note": null,
+   "link": null
   }
  ],
  "gallery_heading": {
@@ -392,6 +435,54 @@
   {
    "id": "bw12",
    "alt": "A couple talk under trees, he holds a wine glass"
+  },
+  {
+   "id": "c05",
+   "alt": "A woman with slicked-back hair looks up against white tile"
+  },
+  {
+   "id": "c11",
+   "alt": "A woman with slicked-back hair closes her eyes against white tile"
+  },
+  {
+   "id": "c06",
+   "alt": "A kettle steams on a dark stovetop beside a glowing clock"
+  },
+  {
+   "id": "c20",
+   "alt": "A woman lies still with a line of blood at her mouth"
+  },
+  {
+   "id": "bw04",
+   "alt": "A woman kneels on the floor of an empty parking garage beside two wine glasses"
+  },
+  {
+   "id": "bw10",
+   "alt": "A woman with blood on her face and dress stands in a parking garage"
+  },
+  {
+   "id": "bw09",
+   "alt": "A toppled wine glass with red streaks inside"
+  },
+  {
+   "id": "bw08",
+   "alt": "A man with a guitar walks away from a figure lying on the grass"
+  },
+  {
+   "id": "bw07",
+   "alt": "A woman in a red dress stands over a body in a cemetery"
+  },
+  {
+   "id": "bw02",
+   "alt": "A woman in a red dress stands among headstones under a palm tree"
+  },
+  {
+   "id": "bw03",
+   "alt": "A young man lies on the ground beside an overturned wine glass"
+  },
+  {
+   "id": "bw06",
+   "alt": "A stone angel statue watches over the cemetery"
   }
  ],
  "clips_heading": {
@@ -413,13 +504,13 @@
    "id": "NFsIwaZRSSs",
    "title": "New Year’s Eve",
    "duration": null,
-   "note": "Short film"
+   "note": "Short film, 2025"
   },
   {
    "id": "oTu8e0WAVig",
    "title": "Punching Bag",
    "duration": null,
-   "note": "First short"
+   "note": "First short, 2023"
   },
   {
    "id": "mxAvjYdq080",
@@ -441,9 +532,8 @@
   }
  ],
  "writing_heading": {
-  "eyebrow": "Writing",
-  "heading_before": "Scripts with ",
-  "heading_blue": "teeth.",
+  "heading_before": "Writing",
+  "heading_blue": "",
   "sub": "Feature and TV pilots: dark stories in horror and drama, with sardonic humor underneath."
  },
  "scripts": [
@@ -453,8 +543,6 @@
    "format": "Feature",
    "genre": "Horror",
    "teaser": "Fresh out of prison for attempting to murder her boyfriend, floundering Lenora Stark follows her sister to a remote medical spa, hoping to land a job. Instead, she finds herself at the mercy of a staff of vampires, whose venom promises a taste of eternal beauty to the compelled clients they feed on.",
-   "image": "c11",
-   "image_alt": "A woman with slicked-back hair closes her eyes against white tile",
    "drip": true
   },
   {
@@ -463,9 +551,6 @@
    "format": "Hour-long TV",
    "genre": "Drama",
    "teaser": "On her eighteenth birthday, Caroline Rice sleepwalks into the freezing Oregon ocean and discovers scales emerging from her skin. As she struggles to comprehend her transformation, her guardian suddenly dies, forcing her to seek refuge with an all-female siren punk band who convince Caroline that sirenhood is the least terrifying part of growing up.",
-   "image": null,
-   "image_alt": null,
-   "quote": "sirenhood is the least terrifying part of growing up",
    "drip": false
   },
   {
@@ -474,8 +559,6 @@
    "format": "Hour-long TV",
    "genre": "Drama",
    "teaser": "When her scandalous stories for Sterling University’s prestigious newspaper are mysteriously altered, student journalist Violet Crane investigates and uncovers the secret society: Snake and Bone. But after witnessing a staged death, she discovers the society’s supernatural smoke and mirrors conceal a centuries-old scheme to protect the university’s culture of sexual violence, drug abuse, and fraud.",
-   "image": "c21",
-   "image_alt": "A gothic iron fence in front of a pale university building",
    "drip": false
   }
  ],
@@ -500,7 +583,7 @@
    {
     "title": "Best Cinematography",
     "place": "Yale Ezra Stiles Film Festival",
-    "detail": "Film TBC.",
+    "detail": "Paper Dreams, directed by Nicole Viloria",
     "featured": true
    },
    {

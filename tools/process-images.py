@@ -34,11 +34,11 @@ for f in sorted(glob.glob(os.path.join(IMG_SRC, '[cb]*.png'))):
         r = im.resize((w, h), Image.LANCZOS) if w != im.width else im
         r.save(os.path.join(OUT, 'stills', f'{sid}-{w}.webp'), 'WEBP', quality=80, method=6)
 
-# hero: a wider, softly blurred version of bw05 for large screens (generated from 1320px source)
+# hero: bw07 enlarged for wide screens, lightly sharpened to offset the enlargement
 hero = Image.open(os.path.join(IMG_SRC, 'bw07.png')).convert('RGB')
-hero = hero.resize((1920, round(hero.height * 1920 / hero.width)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
-hero.save(os.path.join(OUT, 'hero-1920.webp'), 'WEBP', quality=62, method=6)
-hero.resize((960, round(hero.height / 2)), Image.LANCZOS).save(os.path.join(OUT, 'hero-960.webp'), 'WEBP', quality=60, method=6)
+hero = hero.resize((1920, round(hero.height * 1920 / hero.width)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 70, 2))
+hero.save(os.path.join(OUT, 'hero-1920.webp'), 'WEBP', quality=80, method=6)
+hero.resize((960, round(hero.height / 2)), Image.LANCZOS).save(os.path.join(OUT, 'hero-960.webp'), 'WEBP', quality=80, method=6)
 
 # ---------- YouTube thumbnails ----------
 for f in sorted(glob.glob(os.path.join(CLIP_SRC, 'yt_*.jpg'))):
