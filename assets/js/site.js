@@ -20,11 +20,12 @@
     for (const k of kids) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k));
     return n;
   }
-  const img2x = new Set(['p01', 'bw01', 'bw02', 'bw03', 'bw04', 'bw06', 'bw07', 'bw08', 'bw09', 'bw10', 'bw11', 'bw12']);
+  const img2x = new Set(['p01', 'bw01', 'bw02', 'bw03', 'bw04', 'bw06', 'bw07', 'bw08', 'bw09', 'bw10', 'bw11', 'bw12',
+    'nye01', 'nye02', 'pb01', 'pb02', 'pb03', 'luna01', 'luna02', 'luna03', 'fck01', 'fck02', 'iikm01', 'iikm02', 'iikm03']);
   function stillUrl(id, w = 640) { return `assets/img/stills/${id}-${w}.webp`; }
   function stillSrcset(id) { return img2x.has(id) ? `${stillUrl(id, 640)} 640w, ${stillUrl(id, 1280)} 1280w` : `${stillUrl(id, 640)} 640w`; }
   function stillImg(id, alt, cls, loading = 'lazy') {
-    return el('img', { src: stillUrl(id), srcset: stillSrcset(id), sizes: '(max-width: 720px) 90vw, 40vw', alt: alt || '', class: cls, loading, decoding: 'async' });
+    return el('img', { src: stillUrl(id), srcset: stillSrcset(id), sizes: '(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 32vw', alt: alt || '', class: cls, loading, decoding: 'async' });
   }
   function blueHead(before, blue) { return [before || '', blue ? el('span', { class: 'blue', text: blue }) : '']; }
   function setHead(sel, before, blue) { const h = $(sel); if (!h) return; h.textContent = ''; blueHead(before, blue).forEach(n => h.append(n)); }
@@ -119,7 +120,7 @@
     }
 
     /* parallax */
-    const heroBg = $('.hero-bg'), heroDepth = $('.hero-depth'), heroInner = $('.hero-inner'), hero = $('.hero');
+    const heroBg = $('.hero-bg'), heroInner = $('.hero-inner'), hero = $('.hero');
     const aboutFig = $('.about-img'), aboutWrap = $('.about-img-wrap');
     let ticking = false;
     const onScroll = () => {
@@ -129,7 +130,6 @@
         const y = scrollY, vh = innerHeight;
         if (y < vh * 1.3) {
           heroBg.style.transform = `translate3d(0, ${y * .28}px, 0)`;
-          heroDepth.style.transform = `translate3d(0, ${y * .14}px, 0)`;
           heroInner.style.transform = `translate3d(0, ${y * .16}px, 0)`;
           heroInner.style.opacity = Math.max(0, 1 - y / (vh * .75));
         }
@@ -211,21 +211,28 @@
   }
 
   /* ---------- films ---------- */
+  function filmMeta(f) {
+    const parts = [];
+    if (f.year) parts.push(f.year);
+    if (f.runtime) parts.push(`${f.runtime} min`);
+    else parts.push(el('span', { class: 'tbc', text: 'Runtime TBC' }));
+    if (f.genre) parts.push(f.genre);
+    const meta = el('div', { class: 'f-meta' });
+    parts.forEach((p, i) => { if (i) meta.append(el('i')); meta.append(p); });
+    return meta;
+  }
+
   function filmCard(f) {
-    const card = el('button', { class: 'film-card' + (f.featured ? ' featured' : '') + (f.wide ? ' wide' : ''), type: 'button', title: 'Open details' });
+    const card = el('button', { class: 'film-card' + (f.featured ? ' featured' : ''), type: 'button', title: 'Open details' });
     const poster = el('div', { class: 'poster' });
     if (f.poster) poster.append(stillImg(f.poster, f.poster_alt, null, 'lazy'));
     else poster.append(el('div', { class: 'placeholder-poster' }, el('span', { text: f.title[0] }), el('small', { text: 'Still coming' })));
     poster.append(el('span', { class: 'watch-chip', text: f.video ? '▶ Watch' : 'Details' }));
     card.append(poster);
-    const meta = el('div', { class: 'f-meta' });
-    meta.append(f.year || '');
-    if (f.runtime) meta.append(el('i'), `${f.runtime} min`); else meta.append(el('i'), el('span', { class: 'tbc', text: 'Runtime TBC' }));
-    if (f.genre) meta.append(el('i'), f.genre);
-    card.append(meta);
+    card.append(filmMeta(f));
     const title = el('h3', { class: 'f-title', text: f.title });
     card.append(title);
-    card.append(el('p', { class: 'f-logline', text: f.logline }));
+    if (f.logline) card.append(el('p', { class: 'f-logline', text: f.logline }));
     if (f.in_progress) card.append(el('div', { class: 'f-status', text: 'In progress' }));
     card.addEventListener('click', () => openFilm(f));
     return card;
@@ -245,16 +252,14 @@
     const hero = el('div', { class: 'd-hero' });
     if (f.poster) hero.append(stillImg(f.poster, '', null, 'eager'));
     const head = el('div', { class: 'd-head' });
-    const meta = el('div', { class: 'f-meta' });
-    meta.append(f.year || '');
-    meta.append(el('i'), f.runtime ? `${f.runtime} min` : 'Runtime TBC');
-    if (f.genre) meta.append(el('i'), f.genre);
-    head.append(meta, el('h2', { class: 'd-title' + (f.featured ? ' crimson' : ''), id: 'filmDlgTitle', text: f.title }));
+    head.append(filmMeta(f), el('h2', { class: 'd-title' + (f.featured ? ' crimson' : ''), id: 'filmDlgTitle', text: f.title }));
     hero.append(head);
     body.append(hero);
 
     const grid = el('div', { class: 'd-body' });
-    const left = el('div', {}, el('div', { class: 'd-label', text: 'Logline' }), el('p', { class: 'd-text', text: f.logline }), el('div', { class: 'd-label', style: 'margin-top:28px', text: 'Credits' }), el('p', { class: 'd-roles', text: f.roles }));
+    const left = el('div', {});
+    if (f.logline) left.append(el('div', { class: 'd-label', text: 'Logline' }), el('p', { class: 'd-text', text: f.logline }));
+    if (f.roles) left.append(el('div', { class: 'd-label', style: f.logline ? 'margin-top:28px' : null, text: 'Credits' }), el('p', { class: 'd-roles', text: f.roles }));
     const right = el('div', {});
     if (f.video) {
       const w = el('div', { class: 'd-watch' });
@@ -266,7 +271,8 @@
     } else {
       right.append(el('div', { class: 'd-label', text: 'Screening' }), el('div', { class: 'd-offline', text: 'Not online yet. Screenings and the full film are available on request.' }));
     }
-    grid.append(left, right);
+    if (left.childNodes.length) grid.append(left);
+    grid.append(right);
     if (f.stills && f.stills.length) {
       const ul = el('ul');
       f.stills.forEach(s => ul.append(el('li', {}, stillImg(s.id, s.alt, null, 'lazy'))));
@@ -277,9 +283,10 @@
     dlg.showModal(); dlg.scrollTop = 0; dlg.focus({ preventScroll: true });
   }
 
-  function renderCrew() {
-    const ul = $('#crewList'); ul.textContent = '';
-    D.crew.forEach(c => {
+  function renderCrew() { creditList('#crewList', D.crew); creditList('#proList', D.pro); }
+  function creditList(sel, items) {
+    const ul = $(sel); ul.textContent = '';
+    (items || []).forEach(c => {
       const li = el('li', {}, el('div', { class: 'c-title', text: c.title }), el('div', { class: 'c-kind', text: c.kind }), el('div', { class: 'c-roles', text: c.roles }));
       if (c.note) li.append(el('div', { class: 'c-note', text: c.note }));
       if (c.link) li.append(el('a', { href: c.link.href, target: '_blank', rel: 'noopener', text: c.link.label + ' ↗' }));
@@ -387,8 +394,6 @@
     const grid = $('#scriptGrid'); grid.textContent = '';
     D.scripts.forEach(s => {
       const card = el('article', { class: 'script-card' });
-      if (s.image) card.append(el('div', { class: 's-img' }, stillImg(s.image, s.image_alt, null, 'lazy')));
-      else card.append(el('div', { class: 's-img-text' }, el('p', { class: 's-quote', text: s.quote || '' })));
       const kick = el('div', { class: 's-kicker' }, s.format, el('i'), s.genre);
       const btn = el('button', { class: 'btn-teaser', type: 'button', 'aria-label': `Read teaser: ${s.title}` }, 'Read teaser');
       btn.addEventListener('click', () => openScript(s));
